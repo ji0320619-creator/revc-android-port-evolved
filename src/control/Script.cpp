@@ -1001,6 +1001,7 @@ void CRunningScript::Process()
 	if (CMessages::BriefMessages[0].m_pText != nil)
 		CMessages::BriefMessages[0].m_nStartTime = 0;
 }
+
 static int8 SkipCleoCommand(CRunningScript* script, uint32* pIp, int32 command)
 {
 	if (command == 0x0A92 || (command >= 0x0AA5 && command <= 0x0AA8) || command == 0x0AB1 || command == 0x0AB2) {
@@ -1066,6 +1067,7 @@ static int8 SkipCleoCommand(CRunningScript* script, uint32* pIp, int32 command)
 		return 0;
 	default:
 		return 0;
+      }
 	}
 int8 CRunningScript::ProcessOneCommand()
 {
