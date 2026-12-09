@@ -2,6 +2,9 @@
 #ifdef DEBUGMENU
 #include "RwHelper.h"
 #include "Pad.h"
+#include "World.h"
+#include "PlayerPed.h"
+static bool bCustomGodMode = false;
 #include "ControllerConfig.h"
 #include "Timer.h"
 #include "rtcharse.h"
@@ -807,6 +810,7 @@ DebugMenuInit(void)
 	assert(arrow);
 	RwImageDestroy(img);
 
+	DebugMenuAddVarBool8("Cheats", "God Mode", (int8*)&bCustomGodMode, nil);
 
 	menuInitialized = true;
 }
@@ -839,17 +843,17 @@ processInput(void)
 #define X(var, keycode) var = KEYJUSTDOWN(keycode);
 	MUHKEYS
 #undef X
-// Android On-Screen Touch / Gamepad Controls
-CPad *pad = CPad::GetPad(0);
-if (pad) {
-    if (pad->NewState.DPadUp && !pad->OldState.DPadUp) up = 1;
-    if (pad->NewState.DPadDown && !pad->OldState.DPadDown) down = 1;
-    if (pad->NewState.DPadLeft && !pad->OldState.DPadLeft) left = 1;
-    if (pad->NewState.DPadRight && !pad->OldState.DPadRight) right = 1;
-    if (pad->NewState.Cross && !pad->OldState.Cross) enter = 1;
-}
+	// Android On-Screen Touch / Gamepad Controls
+	CPad *pad = CPad::GetPad(0);
+	if (pad) {
+		if (pad->NewState.DPadUp && !pad->OldState.DPadUp) upjustdown = 1;
+		if (pad->NewState.DPadDown && !pad->OldState.DPadDown) downjustdown = 1;
+		if (pad->NewState.DPadLeft && !pad->OldState.DPadLeft) leftjustdown = 1;
+		if (pad->NewState.DPadRight && !pad->OldState.DPadRight) rightjustdown = 1;
+		if (pad->NewState.Cross && !pad->OldState.Cross) rightjustdown = 1;
+	}
 
-	// Implement auto-repeat
+     // Implement auto-repeat
 #define X(var, keycode) \
 	if(var){ \
 		repeattime = downtime = CTimer::GetTimeInMilliseconds(); \
@@ -1023,9 +1027,16 @@ DebugMenuProcess(void)
 {
 	// We only process some input here
 
-	CPad *pad = CPad::GetPad(0);
-	if(
-	if(CTRLJUSTDOWN('M') || (pad->NewState.LeftShoulder1 && pad->NewState.RightShoulder1 && !pad->OldState.RightShoulder1))
+	CPad *pad = CPad::GetPad(0
+	if (bCustomGodMode && FindPlayerPed()) {
+		FindPlayerPed()->m_fHealth = 100.0f;
+		FindPlayerPed()->bBulletProof = 1;
+		FindPlayerPed()->bFireProof = 1;
+		FindPlayerPed()->bCollisionProof = 1;
+		FindPlayerPed()->bExplosionProof = 1;
+	}
+	if(CTRLJUSTDOWN('M') || (pad && pad->NewState.LeftShoulder1 && pad->NewState.RightShoulder1 && !pad->OldState.RightShoulder1))
+		
 		
 		menuOn = !menuOn;
 	if(!menuOn)
