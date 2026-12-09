@@ -843,14 +843,15 @@ processInput(void)
 #define X(var, keycode) var = KEYJUSTDOWN(keycode);
 	MUHKEYS
 #undef X
-		// Android On-Screen Touch / Analog Stick Controls
+			// Android On-Screen Touch / Analog Stick Controls
 	CPad *pad = CPad::GetPad(0);
 	if (pad) {
-		if ((pad->NewState.DPadUp && !pad->OldState.DPadUp) || (pad->NewState.LeftStickY < -60 && pad->OldState.LeftStickY >= -60)) upjustdown = 1;
-		if ((pad->NewState.DPadDown && !pad->OldState.DPadDown) || (pad->NewState.LeftStickY > 60 && pad->OldState.LeftStickY <= 60)) downjustdown = 1;
-		if ((pad->NewState.DPadLeft && !pad->OldState.DPadLeft) || (pad->NewState.LeftStickX < -60 && pad->OldState.LeftStickX >= -60)) leftjustdown = 1;
-		if ((pad->NewState.DPadRight && !pad->OldState.DPadRight) || (pad->NewState.LeftStickX > 60 && pad->OldState.LeftStickX <= 60)) rightjustdown = 1;
-		if (pad->NewState.Cross && !pad->OldState.Cross) rightjustdown = 1;
+		if ((pad->NewState.DPadUp && !pad->OldState.DPadUp) || (pad->NewState.LeftStickY < -25 && pad->OldState.LeftStickY >= -25)) upjustdown = 1;
+		if ((pad->NewState.DPadDown && !pad->OldState.DPadDown) || (pad->NewState.LeftStickY > 25 && pad->OldState.LeftStickY <= 25)) downjustdown = 1;
+		if ((pad->NewState.DPadLeft && !pad->OldState.DPadLeft) || (pad->NewState.LeftStickX < -25 && pad->OldState.LeftStickX >= -25) || (pad->NewState.LeftShoulder2 && !pad->OldState.LeftShoulder2)) leftjustdown = 1;
+		if ((pad->NewState.DPadRight && !pad->OldState.DPadRight) || (pad->NewState.LeftStickX > 25 && pad->OldState.LeftStickX <= 25) || (pad->NewState.RightShoulder2 && !pad->OldState.RightShoulder2) || (pad->NewState.Cross && !pad->OldState.Cross)) rightjustdown = 1;
+}
+	
 	}
 		
 
