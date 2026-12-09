@@ -1001,6 +1001,140 @@ void CRunningScript::Process()
 	if (CMessages::BriefMessages[0].m_pText != nil)
 		CMessages::BriefMessages[0].m_nStartTime = 0;
 }
+static int8 SkipCleoCommand(CRunningScript* script, uint32* pIp, int32 command)
+{
+	if (command == 0x0A92 || (command >= 0x0AA5 && command <= 0x0AA8) || command == 0x0AB1 || command == 0x0AB2) {
+		uint8 type = CTheScripts::Read1ByteFromScript(pIp);
+		while (type != 0) {
+			if (type == 1 || type == 6) CTheScripts::Read4BytesFromScript(pIp);
+			else if (type == 2 || type == 3 || type == 5) CTheScripts::Read2BytesFromScript(pIp);
+			else if (type == 4) CTheScripts::Read1ByteFromScript(pIp);
+			else if (type == 9 || type == 14) {
+				uint8 len = CTheScripts::Read1ByteFromScript(pIp);
+				*pIp += len;
+			} else {
+				*pIp += 7;
+			}
+			type = CTheScripts::Read1ByteFromScript(pIp);
+		}
+		return 0;
+	}
+
+	switch (command) {
+	case 0x0A8C:
+		script->CollectParameters(pIp, 4);
+		return 0;
+	case 0x0A8D:
+		script->CollectParameters(pIp, 3);
+		ScriptParams[0] = 0;
+		script->StoreParameters(pIp, 1);
+		return 0;
+	case 0x0A8E: case 0x0A8F: case 0x0A90: case 0x0A91:
+		script->CollectParameters(pIp, 2);
+		ScriptParams[0] = 0;
+		script->StoreParameters(pIp, 1);
+		return 0;
+	case 0x0A93:
+		return 0;
+	case 0x0A96: case 0x0A97: case 0x0A98:
+	case 0x0AB4: case 0x0AB7: case 0x0AB8: case 0x0AC6: case 0x0AC7: case 0x0AC8:
+		script->CollectParameters(pIp, 1);
+		ScriptParams[0] = 0;
+		script->StoreParameters(pIp, 1);
+		return 0;
+	case 0x0AB0:
+	case 0x0AB9: case 0x0ABD: case 0x0ABE:
+		script->CollectParameters(pIp, 1);
+		script->UpdateCompareFlag(false);
+		return 0;
+	case 0x0AB3: case 0x0ABF:
+		script->CollectParameters(pIp, 2);
+		return 0;
+	case 0x0AB5:
+		script->CollectParameters(pIp, 1);
+		ScriptParams[0] = -1;
+		ScriptParams[1] = -1;
+		script->StoreParameters(pIp, 2);
+		return 0;
+	case 0x0AB6:
+		ScriptParams[0] = 0; ScriptParams[1] = 0; ScriptParams[2] = 0;
+		script->StoreParameters(pIp, 3);
+		script->UpdateCompareFlag(false);
+		return 0;
+	case 0x0AC9:
+		script->CollectParameters(pIp, 1);
+		return 0;
+	default:
+		return 0;
+	}
+}
+static int8 SkipCleoCommand(CRunningScript* script, uint32* pIp, int32 command)
+{
+	if (command == 0x0A92 || (command >= 0x0AA5 && command <= 0x0AA8) || command == 0x0AB1 || command == 0x0AB2) {
+		uint8 type = CTheScripts::Read1ByteFromScript(pIp);
+		while (type != 0) {
+			if (type == 1 || type == 6) CTheScripts::Read4BytesFromScript(pIp);
+			else if (type == 2 || type == 3 || type == 5) CTheScripts::Read2BytesFromScript(pIp);
+			else if (type == 4) CTheScripts::Read1ByteFromScript(pIp);
+			else if (type == 9 || type == 14) {
+				uint8 len = CTheScripts::Read1ByteFromScript(pIp);
+				*pIp += len;
+			} else {
+				*pIp += 7;
+			}
+			type = CTheScripts::Read1ByteFromScript(pIp);
+		}
+		return 0;
+	}
+
+	switch (command) {
+	case 0x0A8C:
+		script->CollectParameters(pIp, 4);
+		return 0;
+	case 0x0A8D:
+		script->CollectParameters(pIp, 3);
+		ScriptParams[0] = 0;
+		script->StoreParameters(pIp, 1);
+		return 0;
+	case 0x0A8E: case 0x0A8F: case 0x0A90: case 0x0A91:
+		script->CollectParameters(pIp, 2);
+		ScriptParams[0] = 0;
+		script->StoreParameters(pIp, 1);
+		return 0;
+	case 0x0A93:
+		return 0;
+	case 0x0A96: case 0x0A97: case 0x0A98:
+	case 0x0AB4: case 0x0AB7: case 0x0AB8: case 0x0AC6: case 0x0AC7: case 0x0AC8:
+		script->CollectParameters(pIp, 1);
+		ScriptParams[0] = 0;
+		script->StoreParameters(pIp, 1);
+		return 0;
+	case 0x0AB0:
+	case 0x0AB9: case 0x0ABD: case 0x0ABE:
+		script->CollectParameters(pIp, 1);
+		script->UpdateCompareFlag(false);
+		return 0;
+	case 0x0AB3: case 0x0ABF:
+		script->CollectParameters(pIp, 2);
+		return 0;
+	case 0x0AB5:
+		script->CollectParameters(pIp, 1);
+		ScriptParams[0] = -1;
+		ScriptParams[1] = -1;
+		script->StoreParameters(pIp, 2);
+		return 0;
+	case 0x0AB6:
+		ScriptParams[0] = 0; ScriptParams[1] = 0; ScriptParams[2] = 0;
+		script->StoreParameters(pIp, 3);
+		script->UpdateCompareFlag(false);
+		return 0;
+	case 0x0AC9:
+		script->CollectParameters(pIp, 1);
+		return 0;
+	default:
+		return 0;
+	}
+}
 
 int8 CRunningScript::ProcessOneCommand()
 {
@@ -1042,6 +1176,8 @@ int8 CRunningScript::ProcessOneCommand()
 		retval = ProcessCommands1300To1399(command);
 	else if (command < 1500)
 		retval = ProcessCommands1400To1499(command);
+	else
+	    retval = SkipCleoCommand(this, &m_nIp, command);
 #ifdef USE_MISSION_REPLAY_OVERRIDE_FOR_NON_MOBILE_SCRIPT
 	if (!AlreadySavedGame) // we need to ignore first "fake" command which actually just saves the game
 #endif
