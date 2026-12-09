@@ -843,15 +843,16 @@ processInput(void)
 #define X(var, keycode) var = KEYJUSTDOWN(keycode);
 	MUHKEYS
 #undef X
-	// Android On-Screen Touch / Gamepad Controls
+		// Android On-Screen Touch / Analog Stick Controls
 	CPad *pad = CPad::GetPad(0);
 	if (pad) {
-		if (pad->NewState.DPadUp && !pad->OldState.DPadUp) upjustdown = 1;
-		if (pad->NewState.DPadDown && !pad->OldState.DPadDown) downjustdown = 1;
-		if (pad->NewState.DPadLeft && !pad->OldState.DPadLeft) leftjustdown = 1;
-		if (pad->NewState.DPadRight && !pad->OldState.DPadRight) rightjustdown = 1;
+		if ((pad->NewState.DPadUp && !pad->OldState.DPadUp) || (pad->NewState.LeftStickY < -60 && pad->OldState.LeftStickY >= -60)) upjustdown = 1;
+		if ((pad->NewState.DPadDown && !pad->OldState.DPadDown) || (pad->NewState.LeftStickY > 60 && pad->OldState.LeftStickY <= 60)) downjustdown = 1;
+		if ((pad->NewState.DPadLeft && !pad->OldState.DPadLeft) || (pad->NewState.LeftStickX < -60 && pad->OldState.LeftStickX >= -60)) leftjustdown = 1;
+		if ((pad->NewState.DPadRight && !pad->OldState.DPadRight) || (pad->NewState.LeftStickX > 60 && pad->OldState.LeftStickX <= 60)) rightjustdown = 1;
 		if (pad->NewState.Cross && !pad->OldState.Cross) rightjustdown = 1;
 	}
+		
 
      // Implement auto-repeat
 #define X(var, keycode) \
@@ -1035,7 +1036,8 @@ DebugMenuProcess(void)
 		FindPlayerPed()->bCollisionProof = 1;
 		FindPlayerPed()->bExplosionProof = 1;
 	}
-	if(CTRLJUSTDOWN('M') || (pad && pad->NewState.LeftShoulder1 && pad->NewState.RightShoulder1 && !pad->OldState.RightShoulder1))
+		if(CTRLJUSTDOWN('M') || (pad && pad->NewState.LeftShoulder2 && pad->NewState.RightShoulder2 && !pad->OldState.RightShoulder2))
+			
 		
 		
 		menuOn = !menuOn;
