@@ -850,7 +850,7 @@ processInput(void)
 		if ((pad->NewState.DPadDown && !pad->OldState.DPadDown) || (pad->NewState.LeftStickY > 25 && pad->OldState.LeftStickY <= 25)) downjustdown = 1;
 		if ((pad->NewState.DPadLeft && !pad->OldState.DPadLeft) || (pad->NewState.LeftStickX < -25 && pad->OldState.LeftStickX >= -25) || (pad->NewState.LeftShoulder2 && !pad->OldState.LeftShoulder2)) leftjustdown = 1;
 		if ((pad->NewState.DPadRight && !pad->OldState.DPadRight) || (pad->NewState.LeftStickX > 25 && pad->OldState.LeftStickX <= 25) || (pad->NewState.RightShoulder2 && !pad->OldState.RightShoulder2) || (pad->NewState.Cross && !pad->OldState.Cross)) rightjustdown = 1;
-}
+
 	
 	}
 		
