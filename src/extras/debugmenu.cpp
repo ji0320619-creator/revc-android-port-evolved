@@ -1027,7 +1027,7 @@ DebugMenuProcess(void)
 {
 	// We only process some input here
 
-	CPad *pad = CPad::GetPad(0
+	CPad *pad = CPad::GetPad(0);
 	if (bCustomGodMode && FindPlayerPed()) {
 		FindPlayerPed()->m_fHealth = 100.0f;
 		FindPlayerPed()->bBulletProof = 1;
