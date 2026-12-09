@@ -982,10 +982,12 @@ processInput(void)
 		activeMenu = mouseOverEntry->menu;
 		activeMenu->changeSelection(mouseOverEntry);
 	}
-	if(KEYJUSTDOWN(rsENTER)){
+		if(KEYJUSTDOWN(rsENTER) || (rightjustdown && activeMenu->selectedEntry && activeMenu->selectedEntry->type == MENUSUB)){
+{
 		if(activeMenu->selectedEntry && activeMenu->selectedEntry->type == MENUSUB)
 			activeMenu = ((MenuEntry_Sub*)activeMenu->selectedEntry)->submenu;
-	}else if(KEYJUSTDOWN(rsBACKSP)){
+		}else if(KEYJUSTDOWN(rsBACKSP) || (leftjustdown && (!activeMenu->selectedEntry || activeMenu->selectedEntry->type == MENUSUB))){
+	
 		if(activeMenu->parent)
 			activeMenu = activeMenu->parent;
 	}else{
