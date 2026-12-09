@@ -985,7 +985,8 @@ processInput(void)
 	if(KEYJUSTDOWN(rsENTER) || (rightjustdown && activeMenu->selectedEntry && activeMenu->selectedEntry->type == MENUSUB)){
 		if(activeMenu->selectedEntry && activeMenu->selectedEntry->type == MENUSUB)
 			activeMenu = ((MenuEntry_Sub*)activeMenu->selectedEntry)->submenu;
-	}else if(KEYJUSTDOWN(rsBACKSP) || (leftjustdown && activeMenu->parent && (!activeMenu->selectedEntry || activeMenu->selectedEntry->type == MENUSUB || activeMenu->selectedEntry->type == MENUVAR_CMD))){
+		}else if(KEYJUSTDOWN(rsBACKSP) || (leftjustdown && activeMenu->parent)){
+		
 		if(activeMenu->parent)
 			activeMenu = activeMenu->parent;
 	}else{
