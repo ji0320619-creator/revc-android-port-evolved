@@ -220,25 +220,11 @@ CStreaming::Init2(void)
 #endif
 	debug("Streaming buffer size is %d sectors", ms_streamingBufferSize);
 
-	// PC only, figure out how much memory we got
-#ifdef GTA_PC
-#define MB (1024*1024)
-#ifdef FIX_BUGS
-	// do what gta3 does
-	extern size_t _dwMemAvailPhys;
-	ms_memoryAvailable = (_dwMemAvailPhys - 10*MB)/2;
-	if(ms_memoryAvailable < 65*MB)
-		ms_memoryAvailable = 65*MB;
-	desiredNumVehiclesLoaded = (int32)((ms_memoryAvailable / MB - 65) / 3 + 12);
-	if(desiredNumVehiclesLoaded > MAXVEHICLESLOADED)
-		desiredNumVehiclesLoaded = MAXVEHICLESLOADED;
-#else
-	ms_memoryAvailable = 65 * MB;
-	desiredNumVehiclesLoaded = 25;
-	debug("Memory allocated to Streaming is %zuMB", ms_memoryAvailable/MB); // original modifier was %d
-#endif
+	#define MB (1024*1024)
+	ms_memoryAvailable = 256 * MB;
+	desiredNumVehiclesLoaded = MAXVEHICLESLOADED;
 #undef MB
-#endif
+	
 
 	// find island LODs
 
@@ -3079,15 +3065,12 @@ CStreaming::DeleteRwObjectsNotInFrustumInSectorList(CPtrList &list, size_t mem)
 void
 CStreaming::MakeSpaceFor(int32 size)
 {
-#ifdef FIX_BUGS
 #define MB (1024 * 1024)
-	if(ms_memoryAvailable == 0) {
-		extern size_t _dwMemAvailPhys;
-		ms_memoryAvailable = (_dwMemAvailPhys - 10 * MB) / 2;
-		if(ms_memoryAvailable < 65 * MB) ms_memoryAvailable = 65 * MB;
+	if(ms_memoryAvailable < 256 * MB) {
+		ms_memoryAvailable = 256 * MB;
 	}
 #undef MB
-#endif
+	
 	while(ms_memoryUsed >= ms_memoryAvailable - size)
 		if(!RemoveLeastUsedModel(STREAMFLAGS_20)){
 			DeleteRwObjectsBehindCamera(ms_memoryAvailable - size);
