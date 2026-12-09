@@ -847,14 +847,16 @@ processInput(void)
 	
 	
 		
+	
+	
 	// Android On-Screen Touch / Analog Stick Controls
 	CPad *pad = CPad::GetPad(0);
 	if (pad) {
 		if ((pad->NewState.DPadUp && !pad->OldState.DPadUp) || (pad->NewState.LeftStickY < -25 && pad->OldState.LeftStickY >= -25)) upjustdown = 1;
 		if ((pad->NewState.DPadDown && !pad->OldState.DPadDown) || (pad->NewState.LeftStickY > 25 && pad->OldState.LeftStickY <= 25)) downjustdown = 1;
-		if ((pad->NewState.DPadLeft && !pad->OldState.DPadLeft) || (pad->NewState.LeftStickX < -25 && pad->OldState.LeftStickX >= -25) || (pad->NewState.LeftShoulder2 && !pad->OldState.LeftShoulder2)) leftjustdown = 1;
-		if ((pad->NewState.DPadRight && !pad->OldState.DPadRight) || (pad->NewState.LeftStickX > 25 && pad->OldState.LeftStickX <= 25) || (pad->NewState.RightShoulder2 && !pad->OldState.RightShoulder2) || (pad->NewState.Cross && !pad->OldState.Cross)) rightjustdown = 1;
-}
+		if ((pad->NewState.DPadLeft && !pad->OldState.DPadLeft) || (pad->NewState.LeftStickX < -25 && pad->OldState.LeftStickX >= -25) || (pad->NewState.LeftShoulder2 && !pad->OldState.LeftShoulder2) || (pad->NewState.LeftShoulder1 && !pad->OldState.LeftShoulder1) || (pad->NewState.Square && !pad->OldState.Square)) leftjustdown = 1;
+		if ((pad->NewState.DPadRight && !pad->OldState.DPadRight) || (pad->NewState.LeftStickX > 25 && pad->OldState.LeftStickX <= 25) || (pad->NewState.RightShoulder2 && !pad->OldState.RightShoulder2) || (pad->NewState.RightShoulder1 && !pad->OldState.RightShoulder1) || (pad->NewState.Cross && !pad->OldState.Cross) || (pad->NewState.Circle && !pad->OldState.Circle)) rightjustdown = 1;
+	}
 		
      // Implement auto-repeat
 #define X(var, keycode) \
