@@ -839,6 +839,15 @@ processInput(void)
 #define X(var, keycode) var = KEYJUSTDOWN(keycode);
 	MUHKEYS
 #undef X
+// Android On-Screen Touch / Gamepad Controls
+CPad *pad = CPad::GetPad(0);
+if (pad) {
+    if (pad->NewState.DPadUp && !pad->OldState.DPadUp) up = 1;
+    if (pad->NewState.DPadDown && !pad->OldState.DPadDown) down = 1;
+    if (pad->NewState.DPadLeft && !pad->OldState.DPadLeft) left = 1;
+    if (pad->NewState.DPadRight && !pad->OldState.DPadRight) right = 1;
+    if (pad->NewState.Cross && !pad->OldState.Cross) enter = 1;
+}
 
 	// Implement auto-repeat
 #define X(var, keycode) \
@@ -1015,7 +1024,9 @@ DebugMenuProcess(void)
 	// We only process some input here
 
 	CPad *pad = CPad::GetPad(0);
-	if(CTRLJUSTDOWN('M'))
+	if(
+	if(CTRLJUSTDOWN('M') || (pad->NewState.LeftShoulder1 && pad->NewState.RightShoulder1 && !pad->OldState.RightShoulder1))
+		
 		menuOn = !menuOn;
 	if(!menuOn)
 		return;
