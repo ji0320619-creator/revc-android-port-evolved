@@ -1080,14 +1080,6 @@ int8 CRunningScript::ProcessOneCommand()
 	int32 command = (uint16)CTheScripts::Read2BytesFromScript(&m_nIp);
 	m_bNotFlag = (command & 0x8000);
 	command &= 0x7FFF;
-	if (command == 0x055D) {
-		CollectParameters(&m_nIp, 2);
-		return 0;
-}
-	if (command >= 0x0A8C || (command >= 0x0500 && command <= 0x09FF)) {
-		FILE* f = fopen("/sdcard/reVC/revc.log", "a"); if (f) { fprintf(f, "CMD: 0x%04X IP: %d\n", command, m_nIp); fclose(f); }
-}
-	
 #ifdef USE_ADVANCED_SCRIPT_DEBUG_OUTPUT
 	LogBeforeProcessingCommand(command);
 #endif
