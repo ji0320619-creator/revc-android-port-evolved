@@ -1086,6 +1086,10 @@ int8 CRunningScript::ProcessOneCommand()
 		CollectParameters(&m_nIp, 2);
 		return 0;
 }
+	if (command == 0x6802) {
+		CollectParameters(&m_nIp, 1);
+		return 0;
+}
 	
 	#ifdef USE_ADVANCED_SCRIPT_DEBUG_OUTPUT
 	LogBeforeProcessingCommand(command);
