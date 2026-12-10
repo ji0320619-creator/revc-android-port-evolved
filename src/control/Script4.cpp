@@ -1,4 +1,4 @@
-9#include "common.h"
+#include "common.h"
 
 #include "Script.h"
 #include "ScriptCommands.h"
@@ -2227,6 +2227,7 @@ int8 CRunningScript::ProcessCommands900To999(int32 command)
 			else { break; }
 		}
 		return 0;
+	}	
 	}
 	   return -1;
 }
