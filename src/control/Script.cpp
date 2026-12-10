@@ -1070,7 +1070,9 @@ static int8 SkipCleoCommand(CRunningScript* script, uint32* pIp, int32 command)
 		script->CollectParameters(pIp, 2);
 		return 0;
 	default:
-		return 0;
+		break;
+	}
+	
       }
 	}
 int8 CRunningScript::ProcessOneCommand()
