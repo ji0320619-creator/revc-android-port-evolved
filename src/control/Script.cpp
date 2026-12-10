@@ -1080,8 +1080,7 @@ int8 CRunningScript::ProcessOneCommand()
 	int32 command = (uint16)CTheScripts::Read2BytesFromScript(&m_nIp);
 	m_bNotFlag = (command & 0x8000);
 	command &= 0x7FFF;
-}
-	#ifdef USE_ADVANCED_SCRIPT_DEBUG_OUTPUT
+#ifdef USE_ADVANCED_SCRIPT_DEBUG_OUTPUT
 	LogBeforeProcessingCommand(command);
 #endif
 	if (command < 100)
