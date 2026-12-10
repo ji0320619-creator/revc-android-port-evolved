@@ -868,8 +868,19 @@ int8 CRunningScript::ProcessCommands500To599(int32 command)
 		CTheScripts::SetObjectiveForAllPedsInCollective(ScriptParams[0], OBJECTIVE_NONE);
 		return 0;
 #endif
-	default:
-		script_assert(0);
+		default:
+	{
+		while (true) {
+			uint8 type = CTheScripts::ScriptSpace[m_nIp];
+			if (type == 0x01 || type == 0x06) { m_nIp += 5; }
+			else if (type == 0x02 || type == 0x03 || type == 0x05) { m_nIp += 3; }
+			else if (type == 0x04) { m_nIp += 2; }
+			else if (type == 0x09) { m_nIp += 9; }
+			else { break; }
+		}
+		return 0;
+	}
+		
 	}
 	return -1;
 }
