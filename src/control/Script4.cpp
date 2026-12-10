@@ -1205,7 +1205,7 @@ int8 CRunningScript::ProcessCommands800To899(int32 command)
 			else { break; }
 		}
 		return 0;
-	
+	}	
 
 	return -1;
 }		
