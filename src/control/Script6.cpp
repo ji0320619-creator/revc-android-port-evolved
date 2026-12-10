@@ -391,6 +391,9 @@ int8 CRunningScript::ProcessCommands1000To1099(int32 command)
 		}
 #endif
 #endif
+				if (ScriptParams[0] < 0 || ScriptParams[0] >= CTheScripts::NumberOfMissionScripts) {
+			return 0;
+		}
 		CTimer::Suspend();
 		int offset = CTheScripts::MultiScriptArray[ScriptParams[0]];
 #ifdef USE_DEBUG_SCRIPT_LOADER
@@ -399,8 +402,12 @@ int8 CRunningScript::ProcessCommands1000To1099(int32 command)
 		CFileMgr::ChangeDir("\\");
 		int handle = CFileMgr::OpenFile("data\\main.scm", "rb");
 #endif
+		if (handle <= 0) {
+			CTimer::Resume();
+			return 0;
+		}
 		CFileMgr::Seek(handle, offset, 0);
-		CFileMgr::Read(handle, (char*)&CTheScripts::ScriptSpace[SIZE_MAIN_SCRIPT], SIZE_MISSION_SCRIPT);
+        CFileMgr::Read(handle, (char*)&CTheScripts::ScriptSpace[SIZE_MAIN_SCRIPT], SIZE_MISSION_SCRIPT);
 		CFileMgr::CloseFile(handle);
 		CRunningScript* pMissionScript = CTheScripts::StartNewScript(SIZE_MAIN_SCRIPT);
 		CTimer::Resume();
