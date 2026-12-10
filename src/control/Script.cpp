@@ -1087,7 +1087,11 @@ int8 CRunningScript::ProcessOneCommand()
 		return 0;
 }
 	if (command == 0x6802) {
-		CollectParameters(&m_nIp, 1);
+			if (command == 0x6802) {
+		FILE* f2 = fopen("/sdcard/reVC/revc.log", "a"); if (f2) { fprintf(f2, "BYTES: %02X %02X %02X %02X %02X %02X %02X %02X\n", CTheScripts::ScriptSpace[m_nIp], CTheScripts::ScriptSpace[m_nIp+1], CTheScripts::ScriptSpace[m_nIp+2], CTheScripts::ScriptSpace[m_nIp+3], CTheScripts::ScriptSpace[m_nIp+4], CTheScripts::ScriptSpace[m_nIp+5], CTheScripts::ScriptSpace[m_nIp+6], CTheScripts::ScriptSpace[m_nIp+7]); fclose(f2); }
+		return 0;
+}
+	
 		return 0;
 }
 	
