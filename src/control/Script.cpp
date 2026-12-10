@@ -1082,6 +1082,10 @@ int8 CRunningScript::ProcessOneCommand()
 	command &= 0x7FFF;
 		FILE* f = fopen("/sdcard/reVC/revc.log", "a");
 	if (f) { fprintf(f, "CMD: 0x%04X (%d) IP: %d\n", command, command, m_nIp); fclose(f); }
+		if (command == 0x055D) {
+		CollectParameters(&m_nIp, 2);
+		return 0;
+}
 	
 	#ifdef USE_ADVANCED_SCRIPT_DEBUG_OUTPUT
 	LogBeforeProcessingCommand(command);
