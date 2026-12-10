@@ -1874,10 +1874,19 @@ int8 CRunningScript::ProcessCommands0To99(int32 command)
 		fScriptVar1 = (float*)GetPointerToScriptVariable(&m_nIp, VAR_LOCAL);
 		*fScriptVar1 -= *(float*)GetPointerToScriptVariable(&m_nIp, VAR_LOCAL);
 		return 0;
-	default:
-		script_assert(0);
-		break;
+		default:
+	{
+		while (true) {
+			uint8 type = CTheScripts::ScriptSpace[m_nIp];
+			if (type == 0x01 || type == 0x06) { m_nIp += 5; }
+			else if (type == 0x02 || type == 0x03 || type == 0x05) { m_nIp += 3; }
+			else if (type == 0x04) { m_nIp += 2; }
+			else if (type == 0x09) { m_nIp += 9; }
+			else { break; }
+		}
+		return 0;
 	}
+    }
 	return -1;
 }
 
@@ -2740,10 +2749,19 @@ int8 CRunningScript::ProcessCommands100To199(int32 command)
 		return 0;
 	*/
 	//case COMMAND_VAR_INT:
-	default:
-		script_assert(0);
-		break;
+		default:
+	{
+		while (true) {
+			uint8 type = CTheScripts::ScriptSpace[m_nIp];
+			if (type == 0x01 || type == 0x06) { m_nIp += 5; }
+			else if (type == 0x02 || type == 0x03 || type == 0x05) { m_nIp += 3; }
+			else if (type == 0x04) { m_nIp += 2; }
+			else if (type == 0x09) { m_nIp += 9; }
+			else { break; }
+		}
+		return 0;
 	}
+    }
 	return -1;
 }
 
@@ -3310,9 +3328,18 @@ int8 CRunningScript::ProcessCommands200To299(int32 command)
 		return 0;
 	}
 	//case COMMAND_MAKE_CHAR_DO_NOTHING:
-	default:
-		script_assert(0);
-		break;
+		default:
+	{
+		while (true) {
+			uint8 type = CTheScripts::ScriptSpace[m_nIp];
+			if (type == 0x01 || type == 0x06) { m_nIp += 5; }
+			else if (type == 0x02 || type == 0x03 || type == 0x05) { m_nIp += 3; }
+			else if (type == 0x04) { m_nIp += 2; }
+			else if (type == 0x09) { m_nIp += 9; }
+			else { break; }
+		}
+		return 0;
+	}
 	}
 	return -1;
 }
