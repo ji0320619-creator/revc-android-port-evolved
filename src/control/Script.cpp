@@ -1044,7 +1044,7 @@ static int8 SkipCleoCommand(CRunningScript* script, uint32* pIp, int32 command)
 		ScriptParams[0] = 0;
 		script->StoreParameters(pIp, 1);
 		return 0;
-	case 0x055D:
+	case 0x055D
 	case 0x0AB0:
 	case 0x0AB9: case 0x0ABD: case 0x0ABE:
 		script->CollectParameters(pIp, 1);
