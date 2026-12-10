@@ -1205,7 +1205,7 @@ int8 CRunningScript::ProcessCommands800To899(int32 command)
 			else { break; }
 		}
 		return 0;
-	}
+	
 
 	return -1;
 }
@@ -2193,9 +2193,9 @@ int8 CRunningScript::ProcessCommands900To999(int32 command)
 		CollectParameters(&m_nIp, 1);
 		CTheScripts::IntroTextLines[CTheScripts::NumberOfIntroTextLinesThisFrame].m_bRightJustify = ScriptParams[0] != 0;
 		return 0;
-	case COMMAND_PRINT_HELP:
+		case COMMAND_PRINT_HELP:
 	{
-		if (CCamera::m_bUseMouse3rdPerson && (
+		if (!CCamera::m_bUseMouse3rdPerson && (
 			strcmp((char*)&CTheScripts::ScriptSpace[m_nIp], "HELP15") == 0 ||
 			strcmp((char*)&CTheScripts::ScriptSpace[m_nIp], "GUN_2A") == 0 ||
 			strcmp((char*)&CTheScripts::ScriptSpace[m_nIp], "GUN_2C") == 0 ||
@@ -2207,6 +2207,7 @@ int8 CRunningScript::ProcessCommands900To999(int32 command)
 		CHud::SetHelpMessage(text, false);
 		return 0;
 	}
+
 	case COMMAND_CLEAR_HELP:
 		CHud::SetHelpMessage(nil, false);
 		return 0;
@@ -2226,9 +2227,7 @@ int8 CRunningScript::ProcessCommands900To999(int32 command)
 		}
 		return 0;
 	}
-
-	}
-	return -1;
+	   return -1;
 }
 
 int32 CTheScripts::GetNewUniqueScriptSphereIndex(int32 index)
