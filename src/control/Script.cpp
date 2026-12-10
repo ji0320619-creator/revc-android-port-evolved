@@ -1080,21 +1080,7 @@ int8 CRunningScript::ProcessOneCommand()
 	int32 command = (uint16)CTheScripts::Read2BytesFromScript(&m_nIp);
 	m_bNotFlag = (command & 0x8000);
 	command &= 0x7FFF;
-		FILE* f = fopen("/sdcard/reVC/revc.log", "a");
-	if (f) { fprintf(f, "CMD: 0x%04X (%d) IP: %d\n", command, command, m_nIp); fclose(f); }
-		if (command == 0x055D) {
-		CollectParameters(&m_nIp, 2);
-		return 0;
 }
-	if (command == 0x6802) {
-			if (command == 0x6802) {
-		FILE* f2 = fopen("/sdcard/reVC/revc.log", "a"); if (f2) { fprintf(f2, "BYTES: %02X %02X %02X %02X %02X %02X %02X %02X\n", CTheScripts::ScriptSpace[m_nIp], CTheScripts::ScriptSpace[m_nIp+1], CTheScripts::ScriptSpace[m_nIp+2], CTheScripts::ScriptSpace[m_nIp+3], CTheScripts::ScriptSpace[m_nIp+4], CTheScripts::ScriptSpace[m_nIp+5], CTheScripts::ScriptSpace[m_nIp+6], CTheScripts::ScriptSpace[m_nIp+7]); fclose(f2); }
-		return 0;
-}
-	
-		return 0;
-}
-	
 	#ifdef USE_ADVANCED_SCRIPT_DEBUG_OUTPUT
 	LogBeforeProcessingCommand(command);
 #endif
