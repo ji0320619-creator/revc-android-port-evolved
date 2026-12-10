@@ -1096,12 +1096,6 @@ int8 CRunningScript::ProcessOneCommand()
 	int32 command = (uint16)CTheScripts::Read2BytesFromScript(&m_nIp);
 	m_bNotFlag = (command & 0x8000);
 	command &= 0x7FFF;
-		FILE* logf = fopen("/storage/emulated/0/reVC/revc.log", "a");
-	if (logf) {
-		fprintf(logf, "Script: %s | IP: %u | Cmd: 0x%04X (%d)\n", m_abScriptName, m_nIp, command, command);
-		fclose(logf);
-}
-	
 #ifdef USE_ADVANCED_SCRIPT_DEBUG_OUTPUT
 	LogBeforeProcessingCommand(command);
 #endif
