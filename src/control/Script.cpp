@@ -1049,6 +1049,7 @@ static int8 SkipCleoCommand(CRunningScript* script, uint32* pIp, int32 command)
 		script->CollectParameters(pIp, 1);
 		script->UpdateCompareFlag(false);
 		return 0;
+	case 0x055D:
 	case 0x0AB3: case 0x0ABF:
 		script->CollectParameters(pIp, 2);
 		return 0;
