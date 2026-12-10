@@ -1069,9 +1069,23 @@ static int8 SkipCleoCommand(CRunningScript* script, uint32* pIp, int32 command)
 	case 0x055D:
 		script->CollectParameters(pIp, 2);
 		return 0;
-	default:
-		break;
+		default:
+	{
+		while (true) {
+			uint8 type = CTheScripts::ScriptSpace[*pIp];
+			if (type == 0x01 || type == 0x06) { *pIp += 5; }
+			else if (type == 0x02 || type == 0x03 || type == 0x05) { *pIp += 3; }
+			else if (type == 0x04) { *pIp += 2; }
+			else if (type == 0x09 || type == 0x0E) {
+				*pIp += 1;
+				uint8 len = CTheScripts::ScriptSpace[*pIp];
+				*pIp += 1 + len;
+			}
+			else { break; }
+		}
+		return 0;
 	}
+		
 	
       }
 	}
