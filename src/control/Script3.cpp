@@ -1266,23 +1266,31 @@ int8 CRunningScript::ProcessCommands600To699(int32 command)
 		return 0;
 	}
 	*/
-			case COMMAND_CREATE_OBJECT_NO_OFFSET:
+				case COMMAND_CREATE_OBJECT_NO_OFFSET:
 	{
 		CollectParameters(&m_nIp, 4);
 		int mi = ScriptParams[0] >= 0 ? ScriptParams[0] : CTheScripts::UsedObjectArray[-ScriptParams[0]].index;
 		if (mi <= 0 || mi >= MODELINFOSIZE || !CModelInfo::GetModelInfo(mi)) {
-			mi = 1364;
+			mi = -1;
 		}
-		if (!CStreaming::HasModelLoaded(mi)) {
+		if (mi != -1 && !CStreaming::HasModelLoaded(mi)) {
 			CStreaming::RequestModel(mi, STREAMFLAGS_DEPENDENCY | STREAMFLAGS_SCRIPTOWNED);
 			CStreaming::LoadAllRequestedModels(false);
 		}
-		if (!CModelInfo::GetModelInfo(mi)->GetRwObject()) {
-			mi = 1364;
-			if (!CStreaming::HasModelLoaded(mi)) {
-				CStreaming::RequestModel(mi, STREAMFLAGS_DEPENDENCY | STREAMFLAGS_SCRIPTOWNED);
-				CStreaming::LoadAllRequestedModels(false);
+		if (mi == -1 || !CModelInfo::GetModelInfo(mi) || !CModelInfo::GetModelInfo(mi)->GetRwObject()) {
+			mi = -1;
+			for (int i = 250; i < MODELINFOSIZE; i++) {
+				CBaseModelInfo* info = CModelInfo::GetModelInfo(i);
+				if (info && info->GetModelType() == MODEL_TYPE_SIMPLE && info->GetRwObject()) {
+					mi = i;
+					break;
+				}
 			}
+		}
+		if (mi == -1) {
+			ScriptParams[0] = -1;
+			StoreParameters(&m_nIp, 1);
+			return 0;
 		}
 		CObject* pObj = new CObject(mi, false);
 		pObj->ObjectCreatedBy = MISSION_OBJECT;
@@ -1304,8 +1312,6 @@ int8 CRunningScript::ProcessCommands600To699(int32 command)
 			CTheScripts::MissionCleanUp.AddEntityToList(ScriptParams[0], CLEANUP_OBJECT);
 		return 0;
 	}
-
-
 	/*
 	case COMMAND_IS_BOAT:
 	{
