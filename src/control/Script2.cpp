@@ -535,11 +535,12 @@ int8 CRunningScript::ProcessCommands300To399(int32 command)
 		StoreParameters(&m_nIp, 1);
 		return 0;
 	}
-	case COMMAND_SET_OBJECT_HEADING:
+		case COMMAND_SET_OBJECT_HEADING:
 	{
 		CollectParameters(&m_nIp, 2);
 		CObject* pObject = CPools::GetObjectPool()->GetAt(ScriptParams[0]);
-		script_assert(pObject);
+		if (!pObject)
+			return 0;
 		CWorld::Remove(pObject);
 		pObject->SetHeading(DEGTORAD(*(float*)&ScriptParams[1]));
 		pObject->GetMatrix().UpdateRW();
@@ -547,6 +548,7 @@ int8 CRunningScript::ProcessCommands300To399(int32 command)
 		CWorld::Add(pObject);
 		return 0;
 	}
+
 	/*
 	case COMMAND_IS_PLAYER_TOUCHING_OBJECT:
 	{
