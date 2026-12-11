@@ -1266,10 +1266,18 @@ int8 CRunningScript::ProcessCommands600To699(int32 command)
 		return 0;
 	}
 	*/
-					case COMMAND_CREATE_OBJECT_NO_OFFSET:
+						case COMMAND_CREATE_OBJECT_NO_OFFSET:
 	{
 		CollectParameters(&m_nIp, 4);
 		if (strncmp(m_abScriptName, "ajif2", 5) == 0) {
+			for (int i = 0; i < CPools::GetObjectPool()->GetSize(); i++) {
+				CObject* pExisting = CPools::GetObjectPool()->GetSlot(i);
+				if (pExisting) {
+					ScriptParams[0] = CPools::GetObjectPool()->GetIndex(pExisting);
+					StoreParameters(&m_nIp, 1);
+					return 0;
+				}
+			}
 			ScriptParams[0] = -1;
 			StoreParameters(&m_nIp, 1);
 			return 0;
@@ -1309,6 +1317,7 @@ int8 CRunningScript::ProcessCommands600To699(int32 command)
 			CTheScripts::MissionCleanUp.AddEntityToList(ScriptParams[0], CLEANUP_OBJECT);
 		return 0;
 	}
+
 
 	/*
 	case COMMAND_IS_BOAT:
