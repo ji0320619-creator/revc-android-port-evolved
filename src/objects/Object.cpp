@@ -85,11 +85,15 @@ CObject::CObject(void)
 
 CObject::CObject(int32 mi, bool createRW)
 {
+	if (mi < 0 || mi >= MODELINFOSIZE || CModelInfo::GetModelInfo(mi) == nil)
+		mi = 1370; // fallback valid object (barrel)
 	if (createRW)
 		SetModelIndex(mi);
 	else
 		SetModelIndexNoCreate(mi);
 	Init();
+
+
 }
 
 CObject::CObject(CDummyObject *dummy)
@@ -777,8 +781,10 @@ CObject::Init(void)
 	if (GetModelIndex() == MI_BUOY)
 		bTouchingWater = true;
 
-	if (CModelInfo::GetModelInfo(GetModelIndex())->GetModelType() == MITYPE_WEAPON)
+		CBaseModelInfo *mi = CModelInfo::GetModelInfo(GetModelIndex());
+	if (mi && mi->GetModelType() == MITYPE_WEAPON)
 		bIsWeapon = true;
+
 	bIsStreetLight = IsLightObject(GetModelIndex());
 
 	m_area = AREA_EVERYWHERE;
