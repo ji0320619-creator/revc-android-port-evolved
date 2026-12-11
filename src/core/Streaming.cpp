@@ -743,6 +743,11 @@ CStreaming::FinishLoadingLargeFile(int8 *buf, int32 streamId)
 void
 CStreaming::RequestModel(int32 id, int32 flags)
 {
+    if (id < 0 || id >= NUMSTREAMINFO)
+		return;
+	if (id < STREAM_OFFSET_TXD && CModelInfo::GetModelInfo(id) == nil)
+		return;
+	
 	CSimpleModelInfo *mi;
 
 	if(ms_aInfoForModel[id].m_loadState == STREAMSTATE_INQUEUE){
@@ -1027,7 +1032,11 @@ CStreaming::RequestSpecialModel(int32 modelId, const char *modelName, int32 flag
 		RemoveModel(modelId);
 
 	bool found = ms_pExtraObjectsDir->FindItem(modelName, pos, size);
-	assert(found);
+		if (!found) {
+		debug("Special model %s not found, skipping\n", modelName);
+		return;
+	}
+
 	mi->ClearTexDictionary();
 	if(CTxdStore::FindTxdSlot(modelName) == -1)
 		mi->SetTexDictionary("generic");
