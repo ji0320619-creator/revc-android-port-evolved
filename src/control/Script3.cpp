@@ -1281,7 +1281,8 @@ int8 CRunningScript::ProcessCommands600To699(int32 command)
 			mi = -1;
 			for (int i = 250; i < MODELINFOSIZE; i++) {
 				CBaseModelInfo* info = CModelInfo::GetModelInfo(i);
-				if (info && info->GetModelType() == MODEL_TYPE_SIMPLE && info->GetRwObject()) {
+				if (info && info->GetModelType() == MITYPE_SIMPLE && info->GetRwObject()) {
+
 					mi = i;
 					break;
 				}
