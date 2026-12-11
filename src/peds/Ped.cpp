@@ -443,6 +443,10 @@ CPed::Initialise(void)
 void
 CPed::SetModelIndex(uint32 mi)
 {
+		if (mi >= MODELINFOSIZE || CModelInfo::GetModelInfo(mi) == nil || CModelInfo::GetModelInfo(mi)->GetModelType() != MITYPE_PED)
+		mi = 7;
+
+	
 	CEntity::SetModelIndex(mi);
 	RpAnimBlendClumpInit(GetClump());
 	RpAnimBlendClumpFillFrameArray(GetClump(), m_pFrames);
