@@ -2998,10 +2998,24 @@ int8 CRunningScript::ProcessCommands200To299(int32 command)
 	case COMMAND_LOCATE_CHAR_IN_CAR_CHAR_3D:
 		LocateCharCharCommand(command, &m_nIp);
 		return 0;
-	case COMMAND_CREATE_OBJECT:
+		case COMMAND_CREATE_OBJECT:
 	{
 		CollectParameters(&m_nIp, 4);
 		int mi = ScriptParams[0] >= 0 ? ScriptParams[0] : CTheScripts::UsedObjectArray[-ScriptParams[0]].index;
+		if (mi <= 0 || mi >= MODELINFOSIZE || !CModelInfo::GetModelInfo(mi)) {
+			mi = 1364;
+		}
+		if (!CStreaming::HasModelLoaded(mi)) {
+			CStreaming::RequestModel(mi, STREAMFLAGS_DEPENDENCY | STREAMFLAGS_SCRIPTOWNED);
+			CStreaming::LoadAllRequestedModels(false);
+		}
+		if (!CModelInfo::GetModelInfo(mi)->GetRwObject()) {
+			mi = 1364;
+			if (!CStreaming::HasModelLoaded(mi)) {
+				CStreaming::RequestModel(mi, STREAMFLAGS_DEPENDENCY | STREAMFLAGS_SCRIPTOWNED);
+				CStreaming::LoadAllRequestedModels(false);
+			}
+		}
 		CObject* pObj = new CObject(mi, false);
 		pObj->ObjectCreatedBy = MISSION_OBJECT;
 		CVector pos = *(CVector*)&ScriptParams[1];
@@ -3013,7 +3027,7 @@ int8 CRunningScript::ProcessCommands200To299(int32 command)
 		pObj->GetMatrix().UpdateRW();
 		pObj->UpdateRwFrame();
 		CBaseModelInfo* pModelInfo = CModelInfo::GetModelInfo(mi);
-		if (pModelInfo->IsBuilding() && ((CSimpleModelInfo*)pModelInfo)->m_isBigBuilding)
+		if (pModelInfo && pModelInfo->IsBuilding() && ((CSimpleModelInfo*)pModelInfo)->m_isBigBuilding)
 			pObj->SetupBigBuilding();
 		CTheScripts::ClearSpaceForMissionEntity(pos, pObj);
 		CWorld::Add(pObj);
@@ -3023,6 +3037,7 @@ int8 CRunningScript::ProcessCommands200To299(int32 command)
 			CTheScripts::MissionCleanUp.AddEntityToList(ScriptParams[0], CLEANUP_OBJECT);
 		return 0;
 	}
+
 	case COMMAND_DELETE_OBJECT:
 	{
 		CollectParameters(&m_nIp, 1);
