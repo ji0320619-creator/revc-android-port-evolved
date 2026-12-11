@@ -217,6 +217,10 @@ CVehicle::~CVehicle()
 void
 CVehicle::SetModelIndex(uint32 id)
 {
+		if (id >= MODELINFOSIZE || CModelInfo::GetModelInfo(id) == nil || CModelInfo::GetModelInfo(id)->GetModelType() != MITYPE_VEHICLE)
+		id = 130;
+
+	
 	CEntity::SetModelIndex(id);
 	m_aExtras[0] = CVehicleModelInfo::ms_compsUsed[0];
 	m_aExtras[1] = CVehicleModelInfo::ms_compsUsed[1];
