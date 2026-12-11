@@ -1076,6 +1076,15 @@ int8 CRunningScript::ProcessOneCommand()
 	int32 command = (uint16)CTheScripts::Read2BytesFromScript(&m_nIp);
 	m_bNotFlag = (command & 0x8000);
 	command &= 0x7FFF;
+		if (m_bIsMissionScript) {
+		FILE *f = fopen("last_opcode.txt", "w");
+		if (f) {
+			fprintf(f, "Script: %s | IP: %u | Opcode: %d (0x%04X)\n", m_abScriptName, m_nIp, command, command);
+			fflush(f);
+			fclose(f);
+		}
+}
+	
 #ifdef USE_ADVANCED_SCRIPT_DEBUG_OUTPUT
 	LogBeforeProcessingCommand(command);
 #endif
