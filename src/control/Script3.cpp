@@ -1266,39 +1266,23 @@ int8 CRunningScript::ProcessCommands600To699(int32 command)
 		return 0;
 	}
 	*/
-						case COMMAND_CREATE_OBJECT_NO_OFFSET:
+							case COMMAND_CREATE_OBJECT_NO_OFFSET:
 	{
 		CollectParameters(&m_nIp, 4);
-				if (strncmp(m_abScriptName, "ajif2", 5) == 0) {
-			static int sCachedObj = -1;
-			if (sCachedObj == -1 || !CPools::GetObjectPool()->GetAt(sCachedObj)) {
-				for (int i = 0; i < CPools::GetObjectPool()->GetSize(); i++) {
-					CObject* pExisting = CPools::GetObjectPool()->GetSlot(i);
-					if (pExisting) {
-						sCachedObj = CPools::GetObjectPool()->GetIndex(pExisting);
-						break;
-					}
-				}
-			}
-			ScriptParams[0] = sCachedObj;
-			StoreParameters(&m_nIp, 1);
-			return 0;
-		}
-
 		int mi = ScriptParams[0] >= 0 ? ScriptParams[0] : CTheScripts::UsedObjectArray[-ScriptParams[0]].index;
 		if (mi <= 0 || mi >= MODELINFOSIZE || !CModelInfo::GetModelInfo(mi)) {
-			ScriptParams[0] = -1;
-			StoreParameters(&m_nIp, 1);
-			return 0;
+			mi = 1364;
 		}
 		if (!CStreaming::HasModelLoaded(mi)) {
 			CStreaming::RequestModel(mi, STREAMFLAGS_DEPENDENCY | STREAMFLAGS_SCRIPTOWNED);
 			CStreaming::LoadAllRequestedModels(false);
 		}
 		if (!CModelInfo::GetModelInfo(mi)->GetRwObject()) {
-			ScriptParams[0] = -1;
-			StoreParameters(&m_nIp, 1);
-			return 0;
+			mi = 1364;
+			if (!CStreaming::HasModelLoaded(mi)) {
+				CStreaming::RequestModel(mi, STREAMFLAGS_DEPENDENCY | STREAMFLAGS_SCRIPTOWNED);
+				CStreaming::LoadAllRequestedModels(false);
+			}
 		}
 		CObject* pObj = new CObject(mi, false);
 		pObj->ObjectCreatedBy = MISSION_OBJECT;
