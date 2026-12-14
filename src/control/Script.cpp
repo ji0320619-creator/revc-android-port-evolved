@@ -2997,7 +2997,7 @@ int8 CRunningScript::ProcessCommands200To299(int32 command)
 		int mi = ScriptParams[0] >= 0 ? ScriptParams[0] : CTheScripts::UsedObjectArray[-ScriptParams[0]].index;
 		bool isAjif2 = (strncmp(m_abScriptName, "ajif2", 5) == 0);
 		if (isAjif2 && (mi <= 0 || mi >= MODELINFOSIZE || !CModelInfo::GetModelInfo(mi) || !CModelInfo::GetModelInfo(mi)->GetRwObject())) {
-			mi = 1575;
+			mi = 1363;
 		}
 		if (mi <= 0 || mi >= MODELINFOSIZE || !CModelInfo::GetModelInfo(mi)) {
 			mi = 1364;
@@ -3007,7 +3007,7 @@ int8 CRunningScript::ProcessCommands200To299(int32 command)
 			CStreaming::LoadAllRequestedModels(false);
 		}
 		if (!CModelInfo::GetModelInfo(mi)->GetRwObject()) {
-			mi = isAjif2 ? 1575 : 1364;
+			mi = isAjif2 ? 1363 : 1364;
 			if (!CStreaming::HasModelLoaded(mi)) {
 				CStreaming::RequestModel(mi, STREAMFLAGS_DEPENDENCY | STREAMFLAGS_SCRIPTOWNED);
 				CStreaming::LoadAllRequestedModels(false);
