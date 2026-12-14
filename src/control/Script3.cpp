@@ -1273,17 +1273,17 @@ int8 CRunningScript::ProcessCommands600To699(int32 command)
 		int mi = rawParam >= 0 ? rawParam : CTheScripts::UsedObjectArray[-rawParam].index;
 		bool isAjif2 = (strncmp(m_abScriptName, "ajif2", 5) == 0);
 		if (isAjif2) {
-			mi = 1575; // Breakable small wooden crate
+			mi = 1363; // Breakable small wooden crate
 		}
 		if (mi <= 0 || mi >= MODELINFOSIZE || !CModelInfo::GetModelInfo(mi)) {
-			mi = 1575;
+			mi = 1363;
 		}
 		if (!CStreaming::HasModelLoaded(mi)) {
 			CStreaming::RequestModel(mi, STREAMFLAGS_DEPENDENCY | STREAMFLAGS_SCRIPTOWNED);
 			CStreaming::LoadAllRequestedModels(false);
 		}
 		if (!CModelInfo::GetModelInfo(mi)->GetRwObject()) {
-			mi = 1575;
+			mi = 1363;
 			if (!CStreaming::HasModelLoaded(mi)) {
 				CStreaming::RequestModel(mi, STREAMFLAGS_DEPENDENCY | STREAMFLAGS_SCRIPTOWNED);
 				CStreaming::LoadAllRequestedModels(false);
@@ -1299,6 +1299,7 @@ int8 CRunningScript::ProcessCommands600To699(int32 command)
 		CVector pos = *(CVector*)&ScriptParams[1];
 		if (pos.z <= MAP_Z_LOW_LIMIT)
 			pos.z = CWorld::FindGroundZForCoord(pos.x, pos.y);
+		if (isAjif2) pos.z += 0.5f;
 		pObj->SetPosition(pos);
 		pObj->SetOrientation(0.0f, 0.0f, 0.0f);
 		pObj->GetMatrix().UpdateRW();
