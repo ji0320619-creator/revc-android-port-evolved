@@ -1266,20 +1266,18 @@ int8 CRunningScript::ProcessCommands600To699(int32 command)
 		return 0;
 	}
 	*/
-									case COMMAND_CREATE_OBJECT_NO_OFFSET:
+										case COMMAND_CREATE_OBJECT_NO_OFFSET:
 	{
 		CollectParameters(&m_nIp, 4);
 		int rawParam = ScriptParams[0];
 		int mi = rawParam >= 0 ? rawParam : CTheScripts::UsedObjectArray[-rawParam].index;
-		if (strncmp(m_abScriptName, "ajif2", 5) == 0) {
-			FILE* f = fopen("ajif2_crash_log.txt", "a");
-			if (f) { fprintf(f, "CreateObj: raw=%d mi=%d pos=(%.1f, %.1f, %.1f)\n", rawParam, mi, *(float*)&ScriptParams[1], *(float*)&ScriptParams[2], *(float*)&ScriptParams[3]); fflush(f); fclose(f); }
+		bool isAjif2 = (strncmp(m_abScriptName, "ajif2", 5) == 0);
+		if (isAjif2 && (mi == 345 || mi == 346 || mi == 356)) {
+			mi = 1431;
 		}
 		if (mi <= 0 || mi >= MODELINFOSIZE || !CModelInfo::GetModelInfo(mi)) {
 			mi = 1431;
 		}
-
-
 		if (!CStreaming::HasModelLoaded(mi)) {
 			CStreaming::RequestModel(mi, STREAMFLAGS_DEPENDENCY | STREAMFLAGS_SCRIPTOWNED);
 			CStreaming::LoadAllRequestedModels(false);
@@ -1303,11 +1301,12 @@ int8 CRunningScript::ProcessCommands600To699(int32 command)
 		CBaseModelInfo* pModelInfo = CModelInfo::GetModelInfo(mi);
 		if (pModelInfo && pModelInfo->IsBuilding() && ((CSimpleModelInfo*)pModelInfo)->m_isBigBuilding)
 			pObj->SetupBigBuilding();
-		CTheScripts::ClearSpaceForMissionEntity(pos, pObj);
+		if (!isAjif2)
+			CTheScripts::ClearSpaceForMissionEntity(pos, pObj);
 		CWorld::Add(pObj);
 		ScriptParams[0] = CPools::GetObjectPool()->GetIndex(pObj);
 		StoreParameters(&m_nIp, 1);
-		if (m_bIsMissionScript)
+		if (m_bIsMissionScript && !isAjif2)
 			CTheScripts::MissionCleanUp.AddEntityToList(ScriptParams[0], CLEANUP_OBJECT);
 		return 0;
 	}
