@@ -1268,11 +1268,17 @@ int8 CRunningScript::ProcessCommands600To699(int32 command)
 	*/
 								case COMMAND_CREATE_OBJECT_NO_OFFSET:
 	{
-		CollectParameters(&m_nIp, 4);
-		int mi = ScriptParams[0] >= 0 ? ScriptParams[0] : CTheScripts::UsedObjectArray[-ScriptParams[0]].index;
+				CollectParameters(&m_nIp, 4);
+		int rawParam = ScriptParams[0];
+		int mi = rawParam >= 0 ? rawParam : CTheScripts::UsedObjectArray[-rawParam].index;
+		if (strncmp(m_abScriptName, "ajif2", 5) == 0) {
+			FILE* f = fopen("ajif2_crash_log.txt", "a");
+			if (f) { fprintf(f, "  -> CreateObj rawParam=%d, resolved mi=%d\n", rawParam, mi); fflush(f); fclose(f); }
+		}
 		if (mi <= 0 || mi >= MODELINFOSIZE || !CModelInfo::GetModelInfo(mi)) {
 			mi = 1431;
 		}
+
 		if (!CStreaming::HasModelLoaded(mi)) {
 			CStreaming::RequestModel(mi, STREAMFLAGS_DEPENDENCY | STREAMFLAGS_SCRIPTOWNED);
 			CStreaming::LoadAllRequestedModels(false);
