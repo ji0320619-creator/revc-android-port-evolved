@@ -1266,24 +1266,24 @@ int8 CRunningScript::ProcessCommands600To699(int32 command)
 		return 0;
 	}
 	*/
-										case COMMAND_CREATE_OBJECT_NO_OFFSET:
+											case COMMAND_CREATE_OBJECT_NO_OFFSET:
 	{
 		CollectParameters(&m_nIp, 4);
 		int rawParam = ScriptParams[0];
 		int mi = rawParam >= 0 ? rawParam : CTheScripts::UsedObjectArray[-rawParam].index;
 		bool isAjif2 = (strncmp(m_abScriptName, "ajif2", 5) == 0);
-		if (isAjif2 && (mi == 345 || mi == 346 || mi == 356)) {
-			mi = 1431;
+		if (isAjif2) {
+			mi = 1575; // Breakable small wooden crate
 		}
 		if (mi <= 0 || mi >= MODELINFOSIZE || !CModelInfo::GetModelInfo(mi)) {
-			mi = 1431;
+			mi = 1575;
 		}
 		if (!CStreaming::HasModelLoaded(mi)) {
 			CStreaming::RequestModel(mi, STREAMFLAGS_DEPENDENCY | STREAMFLAGS_SCRIPTOWNED);
 			CStreaming::LoadAllRequestedModels(false);
 		}
 		if (!CModelInfo::GetModelInfo(mi)->GetRwObject()) {
-			mi = 1431;
+			mi = 1575;
 			if (!CStreaming::HasModelLoaded(mi)) {
 				CStreaming::RequestModel(mi, STREAMFLAGS_DEPENDENCY | STREAMFLAGS_SCRIPTOWNED);
 				CStreaming::LoadAllRequestedModels(false);
@@ -1291,6 +1291,11 @@ int8 CRunningScript::ProcessCommands600To699(int32 command)
 		}
 		CObject* pObj = new CObject(mi, false);
 		pObj->ObjectCreatedBy = MISSION_OBJECT;
+		if (isAjif2) {
+			pObj->bIsStatic = false;
+			pObj->m_fMass = 50.0f;
+			pObj->m_fTurnMass = 50.0f;
+		}
 		CVector pos = *(CVector*)&ScriptParams[1];
 		if (pos.z <= MAP_Z_LOW_LIMIT)
 			pos.z = CWorld::FindGroundZForCoord(pos.x, pos.y);
@@ -1310,6 +1315,7 @@ int8 CRunningScript::ProcessCommands600To699(int32 command)
 			CTheScripts::MissionCleanUp.AddEntityToList(ScriptParams[0], CLEANUP_OBJECT);
 		return 0;
 	}
+
 
 
 	/*
