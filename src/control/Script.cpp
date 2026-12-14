@@ -2991,13 +2991,17 @@ int8 CRunningScript::ProcessCommands200To299(int32 command)
 	case COMMAND_LOCATE_CHAR_IN_CAR_CHAR_3D:
 		LocateCharCharCommand(command, &m_nIp);
 		return 0;
-			case COMMAND_CREATE_OBJECT:
+				case COMMAND_CREATE_OBJECT:
 	{
 		CollectParameters(&m_nIp, 4);
 		int mi = ScriptParams[0] >= 0 ? ScriptParams[0] : CTheScripts::UsedObjectArray[-ScriptParams[0]].index;
 		bool isAjif2 = (strncmp(m_abScriptName, "ajif2", 5) == 0);
-		if (isAjif2 && (mi <= 0 || mi >= MODELINFOSIZE || !CModelInfo::GetModelInfo(mi) || !CModelInfo::GetModelInfo(mi)->GetRwObject())) {
-			mi = 1363;
+		if (isAjif2) {
+			int boxId = -1;
+			if (!CModelInfo::GetModelInfo("woodenbox", &boxId))
+				if (!CModelInfo::GetModelInfo("cardboardbox2", &boxId))
+					CModelInfo::GetModelInfo("barrel4", &boxId);
+			if (boxId > 0) mi = boxId;
 		}
 		if (mi <= 0 || mi >= MODELINFOSIZE || !CModelInfo::GetModelInfo(mi)) {
 			mi = 1364;
@@ -3007,11 +3011,13 @@ int8 CRunningScript::ProcessCommands200To299(int32 command)
 			CStreaming::LoadAllRequestedModels(false);
 		}
 		if (!CModelInfo::GetModelInfo(mi)->GetRwObject()) {
-			mi = isAjif2 ? 1363 : 1364;
+			mi = 1364;
 			if (!CStreaming::HasModelLoaded(mi)) {
 				CStreaming::RequestModel(mi, STREAMFLAGS_DEPENDENCY | STREAMFLAGS_SCRIPTOWNED);
 				CStreaming::LoadAllRequestedModels(false);
 			}
+		
+
 		}
 		CObject* pObj = new CObject(mi, false);
 		pObj->ObjectCreatedBy = MISSION_OBJECT;
