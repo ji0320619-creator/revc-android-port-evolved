@@ -1266,28 +1266,34 @@ int8 CRunningScript::ProcessCommands600To699(int32 command)
 		return 0;
 	}
 	*/
-											case COMMAND_CREATE_OBJECT_NO_OFFSET:
+												case COMMAND_CREATE_OBJECT_NO_OFFSET:
 	{
 		CollectParameters(&m_nIp, 4);
 		int rawParam = ScriptParams[0];
 		int mi = rawParam >= 0 ? rawParam : CTheScripts::UsedObjectArray[-rawParam].index;
 		bool isAjif2 = (strncmp(m_abScriptName, "ajif2", 5) == 0);
 		if (isAjif2) {
-			mi = 1363; // Breakable small wooden crate
+			int boxId = -1;
+			if (!CModelInfo::GetModelInfo("woodenbox", &boxId))
+				if (!CModelInfo::GetModelInfo("cardboardbox2", &boxId))
+					CModelInfo::GetModelInfo("barrel4", &boxId);
+			mi = (boxId > 0) ? boxId : 1431;
 		}
 		if (mi <= 0 || mi >= MODELINFOSIZE || !CModelInfo::GetModelInfo(mi)) {
-			mi = 1363;
+			mi = 1431;
 		}
 		if (!CStreaming::HasModelLoaded(mi)) {
 			CStreaming::RequestModel(mi, STREAMFLAGS_DEPENDENCY | STREAMFLAGS_SCRIPTOWNED);
 			CStreaming::LoadAllRequestedModels(false);
 		}
 		if (!CModelInfo::GetModelInfo(mi)->GetRwObject()) {
-			mi = 1363;
+			mi = 1431;
 			if (!CStreaming::HasModelLoaded(mi)) {
 				CStreaming::RequestModel(mi, STREAMFLAGS_DEPENDENCY | STREAMFLAGS_SCRIPTOWNED);
 				CStreaming::LoadAllRequestedModels(false);
 			}
+	
+
 		}
 		CObject* pObj = new CObject(mi, false);
 		pObj->ObjectCreatedBy = MISSION_OBJECT;
