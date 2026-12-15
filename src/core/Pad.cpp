@@ -2081,29 +2081,25 @@ void CPad::Update(int16 pad)
 	if ( JustOutOfFrontend != 0 )
 		--JustOutOfFrontend;
 	#ifdef GTA_PC_CONTROLS
-	if (pad == 0) {
-		if (NewState.DPadUp || NewState.LeftStickY < -50) {
-			TempKeyState.VK_KEYS['W'] = 255;
-			TempKeyState.VK_KEYS['w'] = 255;
-			TempKeyState.UP = 255;
-		}
-		if (NewState.DPadDown || NewState.LeftStickY > 50) {
-			TempKeyState.VK_KEYS['S'] = 255;
-			TempKeyState.VK_KEYS['s'] = 255;
-			TempKeyState.DOWN = 255;
-		}
-		if (NewState.DPadLeft || NewState.LeftStickX < -50) {
-			TempKeyState.VK_KEYS['A'] = 255;
-			TempKeyState.VK_KEYS['a'] = 255;
-			TempKeyState.LEFT = 255;
-		}
-		if (NewState.DPadRight || NewState.LeftStickX > 50) {
-			TempKeyState.VK_KEYS['D'] = 255;
-			TempKeyState.VK_KEYS['d'] = 255;
-			TempKeyState.RIGHT = 255;
-		}
+	if (pad == 0 && ArePlayerControlsDisabled()) {
+		TempKeyState.VK_KEYS['W'] = (NewState.DPadUp || NewState.LeftStickY < -50) ? 255 : 0;
+		TempKeyState.VK_KEYS['w'] = TempKeyState.VK_KEYS['W'];
+		TempKeyState.UP = TempKeyState.VK_KEYS['W'];
+
+		TempKeyState.VK_KEYS['S'] = (NewState.DPadDown || NewState.LeftStickY > 50) ? 255 : 0;
+		TempKeyState.VK_KEYS['s'] = TempKeyState.VK_KEYS['S'];
+		TempKeyState.DOWN = TempKeyState.VK_KEYS['S'];
+
+		TempKeyState.VK_KEYS['A'] = (NewState.DPadLeft || NewState.LeftStickX < -50) ? 255 : 0;
+		TempKeyState.VK_KEYS['a'] = TempKeyState.VK_KEYS['A'];
+		TempKeyState.LEFT = TempKeyState.VK_KEYS['A'];
+
+		TempKeyState.VK_KEYS['D'] = (NewState.DPadRight || NewState.LeftStickX > 50) ? 255 : 0;
+		TempKeyState.VK_KEYS['d'] = TempKeyState.VK_KEYS['D'];
+		TempKeyState.RIGHT = TempKeyState.VK_KEYS['D'];
 	}
 #endif
+
 
 	
 }
