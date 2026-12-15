@@ -2081,27 +2081,41 @@ void CPad::Update(int16 pad)
 	if ( JustOutOfFrontend != 0 )
 		--JustOutOfFrontend;
 	#ifdef GTA_PC_CONTROLS
-	if (pad == 0 && ArePlayerControlsDisabled()) {
-		uint8 anyDir = (NewState.DPadUp || NewState.DPadDown || NewState.DPadLeft || NewState.DPadRight ||
-						Abs(NewState.LeftStickX) > 50 || Abs(NewState.LeftStickY) > 50) ? 255 : 0;
+	if (pad == 0) {
+		if (ArePlayerControlsDisabled()) {
+			// W = Jump (Square)
+			uint8 keyW = (NewState.Square || NewState.DPadUp || NewState.LeftStickY < -50) ? 255 : 0;
+			// A = Horn (LeftShock)
+			uint8 keyA = (NewState.LeftShock || NewState.DPadLeft || NewState.LeftStickX < -50) ? 255 : 0;
+			// S = Sprint (Cross)
+			uint8 keyS = (NewState.Cross || NewState.DPadDown || NewState.LeftStickY > 50) ? 255 : 0;
+			// D = Fire (Circle)
+			uint8 keyD = (NewState.Circle || NewState.DPadRight || NewState.LeftStickX > 50) ? 255 : 0;
 
-		TempKeyState.VK_KEYS['W'] = anyDir;
-		TempKeyState.VK_KEYS['w'] = anyDir;
-		TempKeyState.UP = anyDir;
+			TempKeyState.VK_KEYS['W'] = keyW;
+			TempKeyState.VK_KEYS['w'] = keyW;
+			TempKeyState.UP = keyW;
 
-		TempKeyState.VK_KEYS['S'] = anyDir;
-		TempKeyState.VK_KEYS['s'] = anyDir;
-		TempKeyState.DOWN = anyDir;
+			TempKeyState.VK_KEYS['A'] = keyA;
+			TempKeyState.VK_KEYS['a'] = keyA;
+			TempKeyState.LEFT = keyA;
 
-		TempKeyState.VK_KEYS['A'] = anyDir;
-		TempKeyState.VK_KEYS['a'] = anyDir;
-		TempKeyState.LEFT = anyDir;
+			TempKeyState.VK_KEYS['S'] = keyS;
+			TempKeyState.VK_KEYS['s'] = keyS;
+			TempKeyState.DOWN = keyS;
 
-		TempKeyState.VK_KEYS['D'] = anyDir;
-		TempKeyState.VK_KEYS['d'] = anyDir;
-		TempKeyState.RIGHT = anyDir;
+			TempKeyState.VK_KEYS['D'] = keyD;
+			TempKeyState.VK_KEYS['d'] = keyD;
+			TempKeyState.RIGHT = keyD;
+		} else {
+			TempKeyState.VK_KEYS['W'] = TempKeyState.VK_KEYS['w'] = TempKeyState.UP = 0;
+			TempKeyState.VK_KEYS['A'] = TempKeyState.VK_KEYS['a'] = TempKeyState.LEFT = 0;
+			TempKeyState.VK_KEYS['S'] = TempKeyState.VK_KEYS['s'] = TempKeyState.DOWN = 0;
+			TempKeyState.VK_KEYS['D'] = TempKeyState.VK_KEYS['d'] = TempKeyState.RIGHT = 0;
+		}
 	}
 #endif
+
 
 
 
