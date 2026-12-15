@@ -2082,23 +2082,27 @@ void CPad::Update(int16 pad)
 		--JustOutOfFrontend;
 	#ifdef GTA_PC_CONTROLS
 	if (pad == 0 && ArePlayerControlsDisabled()) {
-		TempKeyState.VK_KEYS['W'] = (NewState.DPadUp || NewState.LeftStickY < -50) ? 255 : 0;
-		TempKeyState.VK_KEYS['w'] = TempKeyState.VK_KEYS['W'];
-		TempKeyState.UP = TempKeyState.VK_KEYS['W'];
+		uint8 anyDir = (NewState.DPadUp || NewState.DPadDown || NewState.DPadLeft || NewState.DPadRight ||
+						Abs(NewState.LeftStickX) > 50 || Abs(NewState.LeftStickY) > 50) ? 255 : 0;
 
-		TempKeyState.VK_KEYS['S'] = (NewState.DPadDown || NewState.LeftStickY > 50) ? 255 : 0;
-		TempKeyState.VK_KEYS['s'] = TempKeyState.VK_KEYS['S'];
-		TempKeyState.DOWN = TempKeyState.VK_KEYS['S'];
+		TempKeyState.VK_KEYS['W'] = anyDir;
+		TempKeyState.VK_KEYS['w'] = anyDir;
+		TempKeyState.UP = anyDir;
 
-		TempKeyState.VK_KEYS['A'] = (NewState.DPadLeft || NewState.LeftStickX < -50) ? 255 : 0;
-		TempKeyState.VK_KEYS['a'] = TempKeyState.VK_KEYS['A'];
-		TempKeyState.LEFT = TempKeyState.VK_KEYS['A'];
+		TempKeyState.VK_KEYS['S'] = anyDir;
+		TempKeyState.VK_KEYS['s'] = anyDir;
+		TempKeyState.DOWN = anyDir;
 
-		TempKeyState.VK_KEYS['D'] = (NewState.DPadRight || NewState.LeftStickX > 50) ? 255 : 0;
-		TempKeyState.VK_KEYS['d'] = TempKeyState.VK_KEYS['D'];
-		TempKeyState.RIGHT = TempKeyState.VK_KEYS['D'];
+		TempKeyState.VK_KEYS['A'] = anyDir;
+		TempKeyState.VK_KEYS['a'] = anyDir;
+		TempKeyState.LEFT = anyDir;
+
+		TempKeyState.VK_KEYS['D'] = anyDir;
+		TempKeyState.VK_KEYS['d'] = anyDir;
+		TempKeyState.RIGHT = anyDir;
 	}
 #endif
+
 
 
 	
