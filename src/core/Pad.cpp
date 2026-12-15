@@ -2080,6 +2080,31 @@ void CPad::Update(int16 pad)
 
 	if ( JustOutOfFrontend != 0 )
 		--JustOutOfFrontend;
+	#ifdef GTA_PC_CONTROLS
+	if (pad == 0) {
+		if (NewState.DPadUp || NewState.LeftStickY < -50) {
+			NewKeyState.VK_KEYS['W'] = 255;
+			NewKeyState.VK_KEYS['w'] = 255;
+			NewKeyState.UP = 255;
+		}
+		if (NewState.DPadDown || NewState.LeftStickY > 50) {
+			NewKeyState.VK_KEYS['S'] = 255;
+			NewKeyState.VK_KEYS['s'] = 255;
+			NewKeyState.DOWN = 255;
+		}
+		if (NewState.DPadLeft || NewState.LeftStickX < -50) {
+			NewKeyState.VK_KEYS['A'] = 255;
+			NewKeyState.VK_KEYS['a'] = 255;
+			NewKeyState.LEFT = 255;
+		}
+		if (NewState.DPadRight || NewState.LeftStickX > 50) {
+			NewKeyState.VK_KEYS['D'] = 255;
+			NewKeyState.VK_KEYS['d'] = 255;
+			NewKeyState.RIGHT = 255;
+		}
+	}
+#endif
+	
 }
 
 void CPad::DoCheats(void)
