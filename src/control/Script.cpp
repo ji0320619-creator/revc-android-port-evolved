@@ -2164,6 +2164,14 @@ int8 CRunningScript::ProcessCommands100To199(int32 command)
 	case COMMAND_CREATE_CHAR:
 	{
 		CollectParameters(&m_nIp, 5);
+				if (ScriptParams[1] < 0 || ScriptParams[1] >= MODELINFOSIZE || !CModelInfo::GetModelInfo(ScriptParams[1]) || CModelInfo::GetModelInfo(ScriptParams[1])->GetModelType() != MITYPE_PED) {
+			ScriptParams[1] = 7;
+		}
+		if (!CStreaming::HasModelLoaded(ScriptParams[1])) {
+			CStreaming::RequestModel(ScriptParams[1], STREAMFLAGS_DEPENDENCY | STREAMFLAGS_SCRIPTOWNED);
+			CStreaming::LoadAllRequestedModels(false);
+		}
+
 		switch (ScriptParams[1]) {
 		case MI_COP:
 			if (ScriptParams[0] == PEDTYPE_COP)
@@ -2395,6 +2403,14 @@ int8 CRunningScript::ProcessCommands100To199(int32 command)
 	case COMMAND_CREATE_CAR:
 	{
 		CollectParameters(&m_nIp, 4);
+				if (ScriptParams[0] < 0 || ScriptParams[0] >= MODELINFOSIZE || !CModelInfo::GetModelInfo(ScriptParams[0]) || CModelInfo::GetModelInfo(ScriptParams[0])->GetModelType() != MITYPE_VEHICLE) {
+			ScriptParams[0] = 175;
+		}
+		if (!CStreaming::HasModelLoaded(ScriptParams[0])) {
+			CStreaming::RequestModel(ScriptParams[0], STREAMFLAGS_DEPENDENCY | STREAMFLAGS_SCRIPTOWNED);
+			CStreaming::LoadAllRequestedModels(false);
+		}
+
 		int32 handle;
 		if (CModelInfo::IsBoatModel(ScriptParams[0])) {
 			CBoat* boat = new CBoat(ScriptParams[0], MISSION_VEHICLE);
