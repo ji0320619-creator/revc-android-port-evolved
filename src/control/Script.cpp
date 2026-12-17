@@ -2416,7 +2416,7 @@ int8 CRunningScript::ProcessCommands100To199(int32 command)
 	{
 		CollectParameters(&m_nIp, 4);
 				if (ScriptParams[0] < 0 || ScriptParams[0] >= MODELINFOSIZE || !CModelInfo::GetModelInfo(ScriptParams[0]) || CModelInfo::GetModelInfo(ScriptParams[0])->GetModelType() != MITYPE_VEHICLE) {
-			ScriptParams[0] = 175;
+			ScriptParams[0] = 165;
 		}
 		if (!CStreaming::HasModelLoaded(ScriptParams[0])) {
 			CStreaming::RequestModel(ScriptParams[0], STREAMFLAGS_DEPENDENCY | STREAMFLAGS_SCRIPTOWNED);
