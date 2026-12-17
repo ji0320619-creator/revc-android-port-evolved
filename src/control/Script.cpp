@@ -1143,12 +1143,21 @@ static int8 SkipCleoCommand(CRunningScript* script, uint32* pIp, int32 command)
 
 int8 CRunningScript::ProcessCommands0To99(int32 command)
 {
-	if (command == 49) {
-		int32* ptr = GetPointerToScriptVariable(&m_nIp, VAR_GLOBAL);
+		if (command == 49) {
+		uint8 type = CTheScripts::Read1ByteFromScript(&m_nIp);
+		int32 val1 = 0;
+		if (type == ARGUMENT_GLOBALVAR) {
+			uint16 varIndex = CTheScripts::Read2BytesFromScript(&m_nIp);
+			val1 = *((int32*)&CTheScripts::ScriptSpace[varIndex]);
+		} else if (type == ARGUMENT_LOCALVAR) {
+			uint16 varIndex = CTheScripts::Read2BytesFromScript(&m_nIp);
+			val1 = m_anLocalVariables[varIndex];
+		}
 		CollectParameters(&m_nIp, 1);
-		UpdateCompareFlag(*ptr != ScriptParams[0]);
+		UpdateCompareFlag(val1 != ScriptParams[0]);
 		return 0;
 	}
+
 	float *fScriptVar1;
 	int *nScriptVar1;
 	switch (command) {
