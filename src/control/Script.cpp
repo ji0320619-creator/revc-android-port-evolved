@@ -1077,14 +1077,16 @@ static int8 SkipCleoCommand(CRunningScript* script, uint32* pIp, int32 command)
 	int32 command = (uint16)CTheScripts::Read2BytesFromScript(&m_nIp);
 	m_bNotFlag = (command & 0x8000);
 	command &= 0x7FFF;
-			if (m_bMissionFlag) {
+				if (m_bMissionFlag) {
 		static FILE* f = fopen("revc.log", "w");
 		if (f) {
 			fseek(f, 0, SEEK_SET);
-			fprintf(f, "Script: %s | IP: %d | Cmd: %d      \n", m_abScriptName, m_nIp, command);
+			fprintf(f, "Script: %s | IP: %d | Cmd: %d | P0: %d | P1: %d      \n",
+				m_abScriptName, m_nIp, command, ScriptParams[0], ScriptParams[1]);
 			fflush(f);
 		}
 	}
+
 
 	
 #ifdef USE_ADVANCED_SCRIPT_DEBUG_OUTPUT
