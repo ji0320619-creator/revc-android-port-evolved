@@ -1286,23 +1286,14 @@ int8 CRunningScript::ProcessCommands600To699(int32 command)
 					CModelInfo::GetModelInfo("barrel4", &boxId);
 			mi = (boxId > 0) ? boxId : 1431;
 		}
-		if (mi <= 0 || mi >= MODELINFOSIZE || !CModelInfo::GetModelInfo(mi) || !CModelInfo::GetModelInfo(mi)->GetRwObject()) {
-			// Agar model memory mein loaded nahi hai to safe loaded model dhundein (bina streaming crash ke)
-			int safeMi = -1;
-			for (int k = 1300; k < 1600; k++) {
-				CBaseModelInfo* info = CModelInfo::GetModelInfo(k);
-				if (info && info->GetRwObject() && info->GetColModel()) {
-					safeMi = k;
-					break;
-				}
+				if (mi <= 0 || mi >= MODELINFOSIZE || !CModelInfo::GetModelInfo(mi) || !CModelInfo::GetModelInfo(mi)->GetRwObject()) {
+			mi = 165;
+			if (!CStreaming::HasModelLoaded(165)) {
+				CStreaming::RequestModel(165, STREAMFLAGS_DEPENDENCY | STREAMFLAGS_SCRIPTOWNED);
+				CStreaming::LoadAllRequestedModels(false);
 			}
-			if (safeMi == -1) {
-				ScriptParams[0] = -1;
-				StoreParameters(&m_nIp, 1);
-				return 0;
-			}
-			mi = safeMi;
 		}
+
 		CObject* pObj = new CObject(mi, false);
 		pObj->ObjectCreatedBy = MISSION_OBJECT;
 		if (isAjif2) {
