@@ -3032,14 +3032,14 @@ int8 CRunningScript::ProcessCommands200To299(int32 command)
 			if (boxId > 0) mi = boxId;
 		}
 		if (mi <= 0 || mi >= MODELINFOSIZE || !CModelInfo::GetModelInfo(mi)) {
-			mi = 1364;
+			mi = 165;
 		}
 		if (!CStreaming::HasModelLoaded(mi)) {
 			CStreaming::RequestModel(mi, STREAMFLAGS_DEPENDENCY | STREAMFLAGS_SCRIPTOWNED);
 			CStreaming::LoadAllRequestedModels(false);
 		}
 		if (!CModelInfo::GetModelInfo(mi)->GetRwObject()) {
-			mi = 1364;
+			mi = 165;
 			if (!CStreaming::HasModelLoaded(mi)) {
 				CStreaming::RequestModel(mi, STREAMFLAGS_DEPENDENCY | STREAMFLAGS_SCRIPTOWNED);
 				CStreaming::LoadAllRequestedModels(false);
