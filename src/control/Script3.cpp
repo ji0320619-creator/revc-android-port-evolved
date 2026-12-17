@@ -1996,14 +1996,24 @@ int8 CRunningScript::ProcessCommands700To799(int32 command)
 		StoreParameters(&m_nIp, 1);
 		return 0;
 	}
-	case COMMAND_LOAD_CUTSCENE:
+		case COMMAND_LOAD_CUTSCENE:
 	{
-		char name[KEY_LENGTH_IN_SCRIPT];
+		char name[16];
 		strncpy(name, (const char*)&CTheScripts::ScriptSpace[m_nIp], KEY_LENGTH_IN_SCRIPT);
+		name[KEY_LENGTH_IN_SCRIPT] = '\0';
 		m_nIp += KEY_LENGTH_IN_SCRIPT;
-		CCutsceneMgr::LoadCutsceneData(name);
+		char datName[32];
+		sprintf(datName, "anim\\cuts\\%s.dat", name);
+		int f = CFileMgr::OpenFile(datName, "rb");
+		if (f <= 0) {
+			CCutsceneMgr::LoadCutsceneData("law_1a");
+		} else {
+			CFileMgr::CloseFile(f);
+			CCutsceneMgr::LoadCutsceneData(name);
+		}
 		return 0;
 	}
+
 	case COMMAND_CREATE_CUTSCENE_OBJECT:
 	{
 		CollectParameters(&m_nIp, 1);
