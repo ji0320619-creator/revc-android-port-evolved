@@ -1143,9 +1143,16 @@ static int8 SkipCleoCommand(CRunningScript* script, uint32* pIp, int32 command)
 
 int8 CRunningScript::ProcessCommands0To99(int32 command)
 {
+	if (command == 49) {
+		int32* ptr = GetPointerToScriptVariable(&m_nIp, VAR_GLOBAL);
+		CollectParameters(&m_nIp, 1);
+		UpdateCompareFlag(*ptr != ScriptParams[0]);
+		return 0;
+	}
 	float *fScriptVar1;
 	int *nScriptVar1;
 	switch (command) {
+
 	case COMMAND_NOP:
 		return 0;
 	case COMMAND_WAIT:
