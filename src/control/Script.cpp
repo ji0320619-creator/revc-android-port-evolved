@@ -2183,6 +2183,12 @@ int8 CRunningScript::ProcessCommands100To199(int32 command)
 			CStreaming::RequestModel(ScriptParams[1], STREAMFLAGS_DEPENDENCY | STREAMFLAGS_SCRIPTOWNED);
 			CStreaming::LoadAllRequestedModels(false);
 		}
+				if (!CModelInfo::GetModelInfo(ScriptParams[1])->GetRwObject()) {
+			ScriptParams[1] = 7;
+			CStreaming::RequestModel(7, STREAMFLAGS_DEPENDENCY | STREAMFLAGS_SCRIPTOWNED);
+			CStreaming::LoadAllRequestedModels(false);
+				}
+		
 
 		switch (ScriptParams[1]) {
 		case MI_COP:
