@@ -1,6 +1,8 @@
 #include "common.h"
 
 #include "Script.h"
+#include "FileMgr.h"
+
 #include "ScriptCommands.h"
 
 #include "Boat.h"
