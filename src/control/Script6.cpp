@@ -874,6 +874,12 @@ int8 CRunningScript::ProcessCommands1000To1099(int32 command)
 int8 CRunningScript::ProcessCommands1100To1199(int32 command)
 {
 	char tmp[48];
+		if (command == 1101) {
+		CTheScripts::ReadTextLabelFromScript(&m_nIp, tmp);
+		m_nIp += KEY_LENGTH_IN_SCRIPT;
+		return 0;
+		}
+	
 	switch (command) {
 	/*
 	case COMMAND_LOAD_COLLISION_WITH_SCREEN:
