@@ -81,7 +81,12 @@ bool CRunningScript::ThisIsAValidRandomPed(uint32 pedtype, int civ, int gang, in
 
 int8 CRunningScript::ProcessCommands1000To1099(int32 command)
 {
+	if (command == 1024) {
+		CollectParameters(&m_nIp, 2);
+		return 0;
+	}
 	switch (command) {
+
 	//case COMMAND_FLASH_RADAR_BLIP:
 	/*
 	case COMMAND_IS_CHAR_IN_CONTROL:
