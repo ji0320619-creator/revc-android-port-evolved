@@ -688,6 +688,7 @@ void CRunningScript::StoreParameters(uint32* pIp, int16 number)
 
 int32 *CRunningScript::GetPointerToScriptVariable(uint32* pIp, int16 type)
 {
+	static int32 dummyVar = 0;
 	switch (CTheScripts::Read1ByteFromScript(pIp))
 	{
 	case ARGUMENT_GLOBALVAR:
@@ -699,8 +700,9 @@ int32 *CRunningScript::GetPointerToScriptVariable(uint32* pIp, int16 type)
 	default:
 		script_assert(0);
 	}
-	return nil;
+	return &dummyVar;
 }
+
 
 void CRunningScript::Init()
 {
