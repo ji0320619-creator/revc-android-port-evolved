@@ -46,6 +46,7 @@ int8 CRunningScript::ProcessCommands1200To1299(int32 command)
 		UpdateCompareFlag(*ptr > ScriptParams[0]);
 		return 0;
 	}
+	
 	case COMMAND_IS_INT_LVAR_GREATER_THAN_CONSTANT:
 	{
 		int32* ptr = GetPointerToScriptVariable(&m_nIp, VAR_LOCAL);
@@ -53,6 +54,7 @@ int8 CRunningScript::ProcessCommands1200To1299(int32 command)
 		UpdateCompareFlag(*ptr > ScriptParams[0]);
 		return 0;
 	}
+	 
 	case COMMAND_IS_CONSTANT_GREATER_THAN_INT_VAR:
 	{
 		CollectParameters(&m_nIp, 1);
