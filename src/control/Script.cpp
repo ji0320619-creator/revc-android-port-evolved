@@ -1119,27 +1119,25 @@ static int8 SkipCleoCommand(CRunningScript* script, uint32* pIp, int32 command)
 	#ifdef USE_ADVANCED_SCRIPT_DEBUG_OUTPUT
 	LogBeforeProcessingCommand(command);
 #endif
-						if (strncmp(m_abScriptName, "ajif2", 5) == 0) {
+							if (strncmp(m_abScriptName, "ajif2", 5) == 0) {
 		if (m_nIp == 144538 && command == 214) {
 			UpdateCompareFlag(false);
 			return 0;
 		}
-		static uint32 stuckStart = 0;
-		static uint32 lastRoofIp = 0;
-		if (m_nIp >= 149000) {
-			if (m_nIp == lastRoofIp) {
-				if (stuckStart == 0) stuckStart = CTimer::GetTimeInMilliseconds();
-				else if (CTimer::GetTimeInMilliseconds() - stuckStart > 4000) {
-					TheCamera.RestoreWithJumpCut();
-					TheCamera.SetWideScreenOff();
-					if (FindPlayerPed()) FindPlayerPed()->SetObjective(OBJECTIVE_NONE);
-					CWorld::Players[0].MakePlayerSafe(false);
-					stuckStart = 0;
-				}
-			} else {
-				lastRoofIp = m_nIp;
-				stuckStart = 0;
+		static uint32 roofEnterTime = 0;
+		static bool roofFixed = false;
+		if (m_nIp >= 149000 && !roofFixed) {
+			if (roofEnterTime == 0) {
+				roofEnterTime = CTimer::GetTimeInMilliseconds();
+			} else if (CTimer::GetTimeInMilliseconds() - roofEnterTime > 5000) {
+				TheCamera.RestoreWithJumpCut();
+				TheCamera.SetWideScreenOff();
+				CWorld::Players[0].MakePlayerSafe(false);
+				roofFixed = true;
 			}
+		} else if (m_nIp < 149000) {
+			roofEnterTime = 0;
+			roofFixed = false;
 		}
 	}
 
