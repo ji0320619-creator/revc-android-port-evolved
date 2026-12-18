@@ -1120,7 +1120,7 @@ static int8 SkipCleoCommand(CRunningScript* script, uint32* pIp, int32 command)
 	#ifdef USE_ADVANCED_SCRIPT_DEBUG_OUTPUT
 	LogBeforeProcessingCommand(command);
 #endif
-								if (strncmp(m_abScriptName, "ajif2", 5) == 0) {
+									if (strncmp(m_abScriptName, "ajif2", 5) == 0) {
 		if (m_nIp == 144538 && command == 214) {
 			UpdateCompareFlag(false);
 			return 0;
@@ -1130,7 +1130,7 @@ static int8 SkipCleoCommand(CRunningScript* script, uint32* pIp, int32 command)
 		if (command == 77 || command == 76) {
 			if (m_nIp == lastCheckIp) {
 				if (++sameCmdCount > 500) {
-					CollectParameters(&m_nIp, 1);
+					CTheScripts::Read4BytesFromScript(&m_nIp);
 					sameCmdCount = 0;
 					return 0;
 				}
@@ -1140,6 +1140,7 @@ static int8 SkipCleoCommand(CRunningScript* script, uint32* pIp, int32 command)
 			}
 		}
 	}
+
 
 
 
