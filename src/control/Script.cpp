@@ -1120,12 +1120,16 @@ static int8 SkipCleoCommand(CRunningScript* script, uint32* pIp, int32 command)
 	#ifdef USE_ADVANCED_SCRIPT_DEBUG_OUTPUT
 	LogBeforeProcessingCommand(command);
 #endif
-		if (strncmp(m_abScriptName, "ajif2", 5) == 0) {
+			if (strncmp(m_abScriptName, "ajif2", 5) == 0) {
 		FILE* f = fopen("revc.log", "w");
 		if (f) { fprintf(f, "IP: %d | Cmd: %d\n", m_nIp, command); fclose(f); }
-			if (m_nIp == 144538 && command == 214) {
-			    UpdateCompareFlag(false);
-			return 0;
+		static int32 fadeCheckCount = 0;
+		if (command == 214) {
+			if (++fadeCheckCount > 15) {
+				UpdateCompareFlag(false);
+				fadeCheckCount = 0;
+				return 0;
+			}
 		}
 		static int32 sameCmdCount = 0;
 		static uint32 lastCheckIp = 0;
