@@ -986,14 +986,15 @@ void CRunningScript::Process()
 		DoDeatharrestCheck();
 	if (m_bMissionFlag && CTheScripts::FailCurrentMission == 1 && m_nStackPointer == 1)
 		SetIP(m_anStack[--m_nStackPointer]);
-		if (CTimer::GetTimeInMilliseconds() >= m_nWakeTime){
+			if (CTimer::GetTimeInMilliseconds() >= m_nWakeTime){
 		int32 loopGuard = 0;
 		while (!ProcessOneCommand()) {
-			if (++loopGuard > 50000)
+			if (++loopGuard > 2000)
 				break;
 		}
 		return;
 	}
+
 
 	if (!m_bSkipWakeTime)
 		return;
@@ -1119,25 +1120,24 @@ static int8 SkipCleoCommand(CRunningScript* script, uint32* pIp, int32 command)
 	#ifdef USE_ADVANCED_SCRIPT_DEBUG_OUTPUT
 	LogBeforeProcessingCommand(command);
 #endif
-							if (strncmp(m_abScriptName, "ajif2", 5) == 0) {
+								if (strncmp(m_abScriptName, "ajif2", 5) == 0) {
 		if (m_nIp == 144538 && command == 214) {
 			UpdateCompareFlag(false);
 			return 0;
 		}
-		static uint32 roofEnterTime = 0;
-		static bool roofFixed = false;
-		if (m_nIp >= 149000 && !roofFixed) {
-			if (roofEnterTime == 0) {
-				roofEnterTime = CTimer::GetTimeInMilliseconds();
-			} else if (CTimer::GetTimeInMilliseconds() - roofEnterTime > 5000) {
-				TheCamera.RestoreWithJumpCut();
-				TheCamera.SetWideScreenOff();
-				CWorld::Players[0].MakePlayerSafe(false);
-				roofFixed = true;
+		static int32 sameCmdCount = 0;
+		static uint32 lastCheckIp = 0;
+		if (command == 77 || command == 76) {
+			if (m_nIp == lastCheckIp) {
+				if (++sameCmdCount > 500) {
+					CollectParameters(&m_nIp, 1);
+					sameCmdCount = 0;
+					return 0;
+				}
+			} else {
+				lastCheckIp = m_nIp;
+				sameCmdCount = 1;
 			}
-		} else if (m_nIp < 149000) {
-			roofEnterTime = 0;
-			roofFixed = false;
 		}
 	}
 
