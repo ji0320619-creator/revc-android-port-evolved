@@ -39,6 +39,12 @@ int8 CRunningScript::ProcessCommands1200To1299(int32 command)
 		UpdateCompareFlag(pPed != nil);
 		return 0;
     }
+		if (command == 1282) {
+		CollectParameters(&m_nIp, 3);
+		UpdateCompareFlag(false);
+		return 0;
+	}
+	
     switch (command) {
 	case COMMAND_IS_INT_VAR_GREATER_THAN_CONSTANT:
 	{
