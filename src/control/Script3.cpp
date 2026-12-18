@@ -62,7 +62,12 @@ int8 CRunningScript::ProcessCommands500To599(int32 command)
 		if (command == 513) {
 		CollectParameters(&m_nIp, 1);
 		return 0;
-		}
+	}
+		if (command == 584) {
+		CollectParameters(&m_nIp, 1);
+		UpdateCompareFlag(true);
+		return 0;
+	}
 	
 	switch (command) {
 
