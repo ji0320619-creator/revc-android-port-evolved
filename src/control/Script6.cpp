@@ -85,6 +85,9 @@ int8 CRunningScript::ProcessCommands1000To1099(int32 command)
 		CollectParameters(&m_nIp, 2);
 		return 0;
 	}
+	if (command == 1097) {
+		return 0;
+	}
 	switch (command) {
 
 	//case COMMAND_FLASH_RADAR_BLIP:
