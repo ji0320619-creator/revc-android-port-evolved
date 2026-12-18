@@ -38,8 +38,8 @@ int8 CRunningScript::ProcessCommands1200To1299(int32 command)
 		CPed* pPed = CPools::GetPedPool()->GetAt(ScriptParams[0]);
 		UpdateCompareFlag(pPed != nil);
 		return 0;
-	}
-switch (command) {
+    }
+    switch (command) {
 	case COMMAND_IS_INT_VAR_GREATER_THAN_CONSTANT:
 
 		int32* ptr = GetPointerToScriptVariable(&m_nIp, VAR_GLOBAL);
