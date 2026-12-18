@@ -1004,7 +1004,8 @@ void CRunningScript::Process()
 
 static int8 SkipCleoCommand(CRunningScript* script, uint32* pIp, int32 command)
 {
-	if (command == 0x0A92 || (command >= 0x0AA5 && command <= 0x0AA8) || command == 0x0AB1 || command == 0x0AB2) {
+	if (command == 0x0A92 || (command >= 0x0AA5 && command <= 0x0AA8) || command == 0x0AB1 || command == 0x0AB2 ||
+		(command >= 0x0AD0 && command <= 0x0AD4)) {
 		uint8 type = CTheScripts::Read1ByteFromScript(pIp);
 		while (type != 0) {
 			if (type == 1 || type == 6) CTheScripts::Read4BytesFromScript(pIp);
@@ -1035,7 +1036,7 @@ static int8 SkipCleoCommand(CRunningScript* script, uint32* pIp, int32 command)
 		ScriptParams[0] = 0;
 		script->StoreParameters(pIp, 1);
 		return 0;
-	case 0x0A93:
+	case 0x0A93: case 0x0A94: case 0x0A95:
 		return 0;
 	case 0x0A96: case 0x0A97: case 0x0A98:
 	case 0x0AB4: case 0x0AB7: case 0x0AB8: case 0x0AC6: case 0x0AC7: case 0x0AC8:
@@ -1044,7 +1045,7 @@ static int8 SkipCleoCommand(CRunningScript* script, uint32* pIp, int32 command)
 		script->StoreParameters(pIp, 1);
 		return 0;
 	case 0x0AB0:
-	case 0x0AB9: case 0x0ABD: case 0x0ABE:
+	case 0x0AB9: case 0x0ABD: case 0x0ABE: case 0x0ADC:
 		script->CollectParameters(pIp, 1);
 		script->UpdateCompareFlag(false);
 		return 0;
@@ -1062,13 +1063,45 @@ static int8 SkipCleoCommand(CRunningScript* script, uint32* pIp, int32 command)
 		script->StoreParameters(pIp, 3);
 		script->UpdateCompareFlag(false);
 		return 0;
-	case 0x0AC9:
-		script->CollectParameters(pIp, 1);
+	case 0x0AC9: case 0x0ACA: case 0x0ACD:
+	{
+		uint8 type = CTheScripts::Read1ByteFromScript(pIp);
+		if (type == 9 || type == 14) {
+			uint8 len = CTheScripts::Read1ByteFromScript(pIp);
+			*pIp += len;
+		} else if (type == 1 || type == 6) {
+			CTheScripts::Read4BytesFromScript(pIp);
+		} else if (type == 2 || type == 3 || type == 5) {
+			CTheScripts::Read2BytesFromScript(pIp);
+		} else if (type == 4) {
+			CTheScripts::Read1ByteFromScript(pIp);
+		} else {
+			*pIp += 7;
+		}
 		return 0;
+	}
+	case 0x0ACB: case 0x0ACC: case 0x0ACE: case 0x0ACF:
+	{
+		uint8 type = CTheScripts::Read1ByteFromScript(pIp);
+		if (type == 9 || type == 14) {
+			uint8 len = CTheScripts::Read1ByteFromScript(pIp);
+			*pIp += len;
+		} else if (type == 1 || type == 6) {
+			CTheScripts::Read4BytesFromScript(pIp);
+		} else if (type == 2 || type == 3 || type == 5) {
+			CTheScripts::Read2BytesFromScript(pIp);
+		} else if (type == 4) {
+			CTheScripts::Read1ByteFromScript(pIp);
+		} else {
+			*pIp += 7;
+		}
+		script->CollectParameters(pIp, 2);
+		return 0;
+	}
 	default:
 		return 0;
-      }
 	}
+}
 
 	int8 CRunningScript::ProcessOneCommand()
 {
