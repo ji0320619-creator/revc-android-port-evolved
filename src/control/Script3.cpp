@@ -1323,9 +1323,8 @@ int8 CRunningScript::ProcessCommands600To699(int32 command)
 		CStreaming::LoadAllRequestedModels(false);
 	}
 
-		}
-
-		CObject* pObj = new CObject(mi, false);
+		
+    CObject* pObj = new CObject(mi, false);
 		pObj->ObjectCreatedBy = MISSION_OBJECT;
 		if (isAjif2) {
 			pObj->bIsStatic = false;
