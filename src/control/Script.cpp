@@ -1116,19 +1116,7 @@ static int8 SkipCleoCommand(CRunningScript* script, uint32* pIp, int32 command)
 	int32 command = (uint16)CTheScripts::Read2BytesFromScript(&m_nIp);
 	m_bNotFlag = (command & 0x8000);
 	command &= 0x7FFF;
-				if (m_bMissionFlag) {
-		static FILE* f = fopen("revc.log", "w");
-		if (f) {
-			fseek(f, 0, SEEK_SET);
-			fprintf(f, "Script: %s | IP: %d | Cmd: %d | P0: %d | P1: %d      \n",
-				m_abScriptName, m_nIp, command, ScriptParams[0], ScriptParams[1]);
-			fflush(f);
-		}
-	}
-
-
-	
-#ifdef USE_ADVANCED_SCRIPT_DEBUG_OUTPUT
+	#ifdef USE_ADVANCED_SCRIPT_DEBUG_OUTPUT
 	LogBeforeProcessingCommand(command);
 #endif
 	if (command < 100)
@@ -3150,32 +3138,23 @@ int8 CRunningScript::ProcessCommands200To299(int32 command)
 	case COMMAND_LOCATE_CHAR_IN_CAR_CHAR_3D:
 		LocateCharCharCommand(command, &m_nIp);
 		return 0;
-				case COMMAND_CREATE_OBJECT:
+					case COMMAND_CREATE_OBJECT:
 	{
 		CollectParameters(&m_nIp, 4);
-		int mi = ScriptParams[0] >= 0 ? ScriptParams[0] : CTheScripts::UsedObjectArray[-ScriptParams[0]].index;
+		int32 mi = ScriptParams[0] >= 0 ? ScriptParams[0] : CTheScripts::UsedObjectArray[-ScriptParams[0]].index;
 		bool isAjif2 = (strncmp(m_abScriptName, "ajif2", 5) == 0);
-		if (isAjif2) {
-			int boxId = -1;
-			if (!CModelInfo::GetModelInfo("woodenbox", &boxId))
-				if (!CModelInfo::GetModelInfo("cardboardbox2", &boxId))
-					CModelInfo::GetModelInfo("barrel4", &boxId);
-			if (boxId > 0) mi = boxId;
+		if (mi < 0 || mi >= MODELINFOSIZE || !CModelInfo::GetModelInfo(mi)) {
+			int32 fallbackId = -1;
+			if (!CModelInfo::GetModelInfo("woodenbox", &fallbackId))
+				if (!CModelInfo::GetModelInfo("cardboardbox2", &fallbackId))
+					if (!CModelInfo::GetModelInfo("barrel4", &fallbackId))
+						CModelInfo::GetModelInfo("briefcase", &fallbackId);
+			if (fallbackId >= 0) mi = fallbackId;
 		}
-		if (mi <= 0 || mi >= MODELINFOSIZE || !CModelInfo::GetModelInfo(mi)) {
-			mi = 1271;
-		}
-		if (!CStreaming::HasModelLoaded(mi)) {
+		if (mi >= 0 && mi < MODELINFOSIZE && CModelInfo::GetModelInfo(mi) && !CStreaming::HasModelLoaded(mi)) {
 			CStreaming::RequestModel(mi, STREAMFLAGS_DEPENDENCY | STREAMFLAGS_SCRIPTOWNED);
 			CStreaming::LoadAllRequestedModels(false);
 		}
-		if (!CModelInfo::GetModelInfo(mi)->GetRwObject()) {
-			mi = 1271;
-			if (!CStreaming::HasModelLoaded(mi)) {
-				CStreaming::RequestModel(mi, STREAMFLAGS_DEPENDENCY | STREAMFLAGS_SCRIPTOWNED);
-				CStreaming::LoadAllRequestedModels(false);
-			}
-		
 
 		}
 		CObject* pObj = new CObject(mi, false);
