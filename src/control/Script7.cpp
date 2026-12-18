@@ -33,12 +33,13 @@
 
 int8 CRunningScript::ProcessCommands1200To1299(int32 command)
 {
-	if (command == 1280) {
+		if (command == 1280) {
 		CollectParameters(&m_nIp, 1);
 		CPed* pPed = CPools::GetPedPool()->GetAt(ScriptParams[0]);
-		UpdateCompareFlag(pPed && pPed->m_prevObjective == OBJECTIVE_NONE && pPed->m_objective == OBJECTIVE_NONE);
+		UpdateCompareFlag(pPed != nil);
 		return 0;
 	}
+
 	switch (command) {
 	case COMMAND_IS_INT_VAR_GREATER_THAN_CONSTANT:
 
