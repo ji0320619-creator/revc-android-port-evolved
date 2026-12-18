@@ -879,6 +879,15 @@ int8 CRunningScript::ProcessCommands1100To1199(int32 command)
 		m_nIp += KEY_LENGTH_IN_SCRIPT;
 		return 0;
 		}
+		if (command == 1152) {
+		CollectParameters(&m_nIp, 3);
+		CVehicle* pVehicle = CPools::GetVehiclePool()->GetAt(ScriptParams[0]);
+		if (pVehicle) {
+			pVehicle->AutoPilot.m_nTempAction = ScriptParams[1];
+			pVehicle->AutoPilot.m_nTimeTempAction = CTimer::GetTimeInMilliseconds() + ScriptParams[2];
+		}
+		return 0;
+		}
 	
 	switch (command) {
 	/*
