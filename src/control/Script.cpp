@@ -989,7 +989,7 @@ void CRunningScript::Process()
 		if (CTimer::GetTimeInMilliseconds() >= m_nWakeTime){
 		int32 loopGuard = 0;
 		while (!ProcessOneCommand()) {
-			if (++loopGuard > 2000)
+			if (++loopGuard > 50000)
 				break;
 		}
 		return;
