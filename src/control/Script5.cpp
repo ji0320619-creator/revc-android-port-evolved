@@ -604,11 +604,14 @@ void CRunningScript::LocateCharObjectCommand(int32 command, uint32* pIp)
 		b3D = false;
 		break;
 	}
-	CollectParameters(pIp, b3D ? 6 : 5);
+		CollectParameters(pIp, b3D ? 6 : 5);
 	CPed* pPed = CPools::GetPedPool()->GetAt(ScriptParams[0]);
-	script_assert(pPed);
 	CObject* pTarget = CPools::GetObjectPool()->GetAt(ScriptParams[1]);
-	script_assert(pTarget);
+	if (!pPed || !pTarget) {
+		UpdateCompareFlag(false);
+		return;
+	}
+
 	CVector pos = pPed->bInVehicle ? pPed->m_pMyVehicle->GetPosition() : pPed->GetPosition();
 	X = pTarget->GetPosition().x;
 	Y = pTarget->GetPosition().y;
