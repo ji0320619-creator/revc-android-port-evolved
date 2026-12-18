@@ -40,7 +40,27 @@
 
 int8 CRunningScript::ProcessCommands500To599(int32 command)
 {
+	if (command == 512) {
+		CollectParameters(&m_nIp, 4);
+		CVehicle* pVehicle = CPools::GetVehiclePool()->GetAt(ScriptParams[0]);
+		if (pVehicle) {
+			CVector pos = *(CVector*)&ScriptParams[1];
+			if (pos.z <= MAP_Z_LOW_LIMIT)
+				pos.z = CWorld::FindGroundZForCoord(pos.x, pos.y);
+			pos.z += pVehicle->GetDistanceFromCentreOfMassToBaseOfModel();
+			if (CCarCtrl::JoinCarWithRoadSystemGotoCoors(pVehicle, pos, false))
+				pVehicle->AutoPilot.m_nCarMission = MISSION_GOTO_COORDS_STRAIGHT_ACCURATE;
+			else
+				pVehicle->AutoPilot.m_nCarMission = MISSION_GOTOCOORDS_ACCURATE;
+			pVehicle->SetStatus(STATUS_PHYSICS);
+			pVehicle->bEngineOn = true;
+			pVehicle->AutoPilot.m_nCruiseSpeed = Max(1, pVehicle->AutoPilot.m_nCruiseSpeed);
+			pVehicle->AutoPilot.m_nAntiReverseTimer = CTimer::GetTimeInMilliseconds();
+		}
+		return 0;
+	}
 	switch (command) {
+
 	case COMMAND_IS_CAR_UPSIDEDOWN:
 	{
 		CollectParameters(&m_nIp, 1);
