@@ -59,6 +59,11 @@ int8 CRunningScript::ProcessCommands500To599(int32 command)
 		}
 		return 0;
 	}
+		if (command == 513) {
+		CollectParameters(&m_nIp, 1);
+		return 0;
+		}
+	
 	switch (command) {
 
 	case COMMAND_IS_CAR_UPSIDEDOWN:
