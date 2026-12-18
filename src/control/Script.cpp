@@ -986,11 +986,15 @@ void CRunningScript::Process()
 		DoDeatharrestCheck();
 	if (m_bMissionFlag && CTheScripts::FailCurrentMission == 1 && m_nStackPointer == 1)
 		SetIP(m_anStack[--m_nStackPointer]);
-	if (CTimer::GetTimeInMilliseconds() >= m_nWakeTime){
-		while (!ProcessOneCommand())
-			;
+		if (CTimer::GetTimeInMilliseconds() >= m_nWakeTime){
+		int32 loopGuard = 0;
+		while (!ProcessOneCommand()) {
+			if (++loopGuard > 2000)
+				break;
+		}
 		return;
 	}
+
 	if (!m_bSkipWakeTime)
 		return;
 	if (!CPad::GetPad(0)->GetCrossJustDown())
