@@ -1123,14 +1123,15 @@ static int8 SkipCleoCommand(CRunningScript* script, uint32* pIp, int32 command)
 		UpdateCompareFlag(false);
 		return 0;
 	}
-	if (strncmp(m_abScriptName, "ajif2", 5) == 0 && m_nIp > 144600) {
+		if (strncmp(m_abScriptName, "ajif2", 5) == 0 && m_nIp >= 149200 && m_nIp <= 149700) {
 		static int roofLog = 0;
-		if (roofLog < 25) {
+		if (roofLog < 30) {
 			FILE* f = fopen("revc.log", "a");
 			if (f) { fprintf(f, "IP: %d | Cmd: %d\n", m_nIp, command); fclose(f); }
 			roofLog++;
 		}
 	}
+
 
 	
 	
