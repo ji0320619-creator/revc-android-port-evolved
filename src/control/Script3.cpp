@@ -1309,19 +1309,20 @@ int8 CRunningScript::ProcessCommands600To699(int32 command)
 		int rawParam = ScriptParams[0];
 		int mi = rawParam >= 0 ? rawParam : CTheScripts::UsedObjectArray[-rawParam].index;
 		bool isAjif2 = (strncmp(m_abScriptName, "ajif2", 5) == 0);
-		if (isAjif2) {
-			int boxId = -1;
-			if (!CModelInfo::GetModelInfo("woodenbox", &boxId))
-				if (!CModelInfo::GetModelInfo("cardboardbox2", &boxId))
-					CModelInfo::GetModelInfo("barrel4", &boxId);
-			mi = (boxId > 0) ? boxId : 1431;
-		}
-				if (mi <= 0 || mi >= MODELINFOSIZE || !CModelInfo::GetModelInfo(mi) || !CModelInfo::GetModelInfo(mi)->GetRwObject()) {
-			mi = 165;
-			if (!CStreaming::HasModelLoaded(165)) {
-				CStreaming::RequestModel(165, STREAMFLAGS_DEPENDENCY | STREAMFLAGS_SCRIPTOWNED);
-				CStreaming::LoadAllRequestedModels(false);
-			}
+			if (mi < 0 || mi >= MODELINFOSIZE || !CModelInfo::GetModelInfo(mi) || !CModelInfo::GetModelInfo(mi)->GetRwObject()) {
+		int32 boxId = -1;
+		if (!CModelInfo::GetModelInfo("woodenbox", &boxId))
+			if (!CModelInfo::GetModelInfo("cardboardbox2", &boxId))
+				if (!CModelInfo::GetModelInfo("barrel4", &boxId))
+					if (!CModelInfo::GetModelInfo("briefcase", &boxId))
+						CModelInfo::GetModelInfo("gunbox", &boxId);
+		if (boxId >= 0) mi = boxId;
+	}
+	if (mi >= 0 && mi < MODELINFOSIZE && CModelInfo::GetModelInfo(mi) && !CStreaming::HasModelLoaded(mi)) {
+		CStreaming::RequestModel(mi, STREAMFLAGS_DEPENDENCY | STREAMFLAGS_SCRIPTOWNED);
+		CStreaming::LoadAllRequestedModels(false);
+	}
+
 		}
 
 		CObject* pObj = new CObject(mi, false);
