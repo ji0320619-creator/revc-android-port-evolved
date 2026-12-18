@@ -1120,33 +1120,15 @@ static int8 SkipCleoCommand(CRunningScript* script, uint32* pIp, int32 command)
 	#ifdef USE_ADVANCED_SCRIPT_DEBUG_OUTPUT
 	LogBeforeProcessingCommand(command);
 #endif
-				if (strncmp(m_abScriptName, "ajif2", 5) == 0) {
-		static int32 fadeCheckCount = 0;
-		if (command == 214) {
-			if (++fadeCheckCount > 15) {
-				UpdateCompareFlag(false);
-				fadeCheckCount = 0;
-				return 0;
-			}
-		}
-		static int32 sameCmdCount = 0;
-		static uint32 lastCheckIp = 0;
-		if (command == 77 || command == 76) {
-			if (m_nIp == lastCheckIp) {
-				if (++sameCmdCount > 50) {
-					CTheScripts::Read4BytesFromScript(&m_nIp);
-					TheCamera.RestoreWithJumpCut();
-					TheCamera.SetWideScreenOff();
-					CWorld::Players[0].MakePlayerSafe(false);
-					sameCmdCount = 0;
-					return 0;
-				}
-			} else {
-				lastCheckIp = m_nIp;
-				sameCmdCount = 1;
-			}
+					if (strncmp(m_abScriptName, "ajif2", 5) == 0 && command == 214) {
+		static int32 fadeCount = 0;
+		if (++fadeCount > 15) {
+			UpdateCompareFlag(false);
+			fadeCount = 0;
+			return 0;
 		}
 	}
+
 
 
 
