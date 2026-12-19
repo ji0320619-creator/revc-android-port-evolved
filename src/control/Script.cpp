@@ -1121,8 +1121,11 @@ static int8 SkipCleoCommand(CRunningScript* script, uint32* pIp, int32 command)
 	LogBeforeProcessingCommand(command);
 #endif
 						if (strncmp(m_abScriptName, "ajif2", 5) == 0) {
+									FILE* f = fopen("revc.log", "w");
+		if (f) { fprintf(f, "IP: %d | Cmd: %d\n", m_nIp, command); fclose(f); }
+							
 		static uint32 ajif2StartTime = 0;
-		static bool camFixed = false;
+			static bool camFixed = false;
 		if (ajif2StartTime == 0) {
 			ajif2StartTime = CTimer::GetTimeInMilliseconds();
 			camFixed = false;
