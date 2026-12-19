@@ -1201,12 +1201,6 @@ int8 CRunningScript::ProcessCommands900To999(int32 command)
 {
 	char str[52];
 	char onscreen_str[KEY_LENGTH_IN_SCRIPT];
-			if (command == 932) {
-		CollectParameters(&m_nIp, 3);
-		return 0;
-	}
-
-	
 	switch (command) {
 	case COMMAND_PRINT_STRING_IN_STRING_NOW:
 	{
