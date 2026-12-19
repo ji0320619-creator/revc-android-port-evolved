@@ -1317,7 +1317,7 @@ int8 CRunningScript::ProcessCommands600To699(int32 command)
 					if (!CModelInfo::GetModelInfo("briefcase", &boxId))
 						CModelInfo::GetModelInfo("gunbox", &boxId);
 		if (boxId >= 0) mi = boxId;
-		else mi = 330
+		else mi = 330;
 	}
 	if (mi >= 0 && mi < MODELINFOSIZE && CModelInfo::GetModelInfo(mi) && !CStreaming::HasModelLoaded(mi)) {
 		CStreaming::RequestModel(mi, STREAMFLAGS_DEPENDENCY | STREAMFLAGS_SCRIPTOWNED);
