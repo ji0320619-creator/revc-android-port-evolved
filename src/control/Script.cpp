@@ -1080,10 +1080,11 @@ static int8 SkipCleoCommand(CRunningScript* script, uint32* pIp, int32 command)
 #ifdef USE_ADVANCED_SCRIPT_DEBUG_OUTPUT
 	LogBeforeProcessingCommand(command);
 #endif
-		if (command == 165 || command == 583) {
+			if (m_nIp >= 6294000 && command != 1 && command != 4 && command != 56 && command != 77) {
 		FILE* f = fopen("revc.log", "w");
 		if (f) { fprintf(f, "IP: %d | Cmd: %d\n", m_nIp, command); fclose(f); }
-		}
+	}
+
 	
 	if (command < 100)
 		retval = ProcessCommands0To99(command);
