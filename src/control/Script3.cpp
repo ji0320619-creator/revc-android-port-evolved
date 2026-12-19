@@ -1279,7 +1279,8 @@ int8 CRunningScript::ProcessCommands600To699(int32 command)
 					CModelInfo::GetModelInfo("barrel4", &boxId);
 			mi = (boxId > 0) ? boxId : 1431;
 		}
-		if (mi <= 0 || mi >= MODELINFOSIZE || !CModelInfo::GetModelInfo(mi)) {
+			if (mi == 229 || mi < 0 || mi >= MODELINFOSIZE || !CModelInfo::GetModelInfo(mi) || !CModelInfo::GetModelInfo(mi)->GetRwObject()) {
+
 			mi = 1431;
 		}
 		if (!CStreaming::HasModelLoaded(mi)) {
