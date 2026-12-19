@@ -1120,13 +1120,11 @@ static int8 SkipCleoCommand(CRunningScript* script, uint32* pIp, int32 command)
 	#ifdef USE_ADVANCED_SCRIPT_DEBUG_OUTPUT
 	LogBeforeProcessingCommand(command);
 #endif
-						if (strncmp(m_abScriptName, "ajif2", 5) == 0) {
-			static uint32 ajif2StartTime = 0;
-			static bool camFixed = false;
-		if (ajif2StartTime == 0) {
-			ajif2StartTime = CTimer::GetTimeInMilliseconds();
-			camFixed = false;
-		}
+			if (m_bMissionFlag) {
+		FILE* f = fopen("revc.log", "w");
+		if (f) { fprintf(f, "Script: %s | IP: %d | Cmd: %d\n", m_abScriptName, m_nIp, command); fclose(f); }
+			}
+	
 		if (command == 214 && CTimer::GetTimeInMilliseconds() - ajif2StartTime > 3000) {
 			UpdateCompareFlag(false);
 			return 0;
