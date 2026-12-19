@@ -1386,7 +1386,8 @@ int8 CRunningScript::ProcessCommands600To699(int32 command)
 		pos.z = CWorld::FindGroundZForCoord(pos.x, pos.y);
 		float radius = Max(pos.x - infX, pos.y - infY);
 		pPed->bScriptObjectiveCompleted = false;
-		pPed->SetObjective(OBJECTIVE_GOTO_AREA_ANY_MEANS, pos, radius);
+		pPed->SetObjective(OBJECTIVE_GOTO_AREA_ANY_MEANS, pos);
+
 		return 0;
 	}
 #ifdef GTA_SCRIPT_COLLECTIVE
