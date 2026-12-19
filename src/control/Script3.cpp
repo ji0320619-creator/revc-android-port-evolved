@@ -1309,7 +1309,8 @@ int8 CRunningScript::ProcessCommands600To699(int32 command)
 		int rawParam = ScriptParams[0];
 		int mi = rawParam >= 0 ? rawParam : CTheScripts::UsedObjectArray[-rawParam].index;
 		bool isAjif2 = (strncmp(m_abScriptName, "ajif2", 5) == 0);
-			if (mi < 0 || mi >= MODELINFOSIZE || !CModelInfo::GetModelInfo(mi) || !CModelInfo::GetModelInfo(mi)->GetRwObject()) {
+				if (mi == 229 || mi < 0 || mi >= MODELINFOSIZE || !CModelInfo::GetModelInfo(mi) || !CModelInfo::GetModelInfo(mi)->GetRwObject()) {
+
 		int32 boxId = -1;
 		if (!CModelInfo::GetModelInfo("woodenbox", &boxId))
 			if (!CModelInfo::GetModelInfo("cardboardbox2", &boxId))
