@@ -1120,32 +1120,10 @@ static int8 SkipCleoCommand(CRunningScript* script, uint32* pIp, int32 command)
 	#ifdef USE_ADVANCED_SCRIPT_DEBUG_OUTPUT
 	LogBeforeProcessingCommand(command);
 #endif
-			if (m_bMissionFlag) {
+				if (m_bMissionFlag) {
 		FILE* f = fopen("revc.log", "w");
 		if (f) { fprintf(f, "Script: %s | IP: %d | Cmd: %d\n", m_abScriptName, m_nIp, command); fclose(f); }
-			}
-	
-		if (command == 214 && CTimer::GetTimeInMilliseconds() - ajif2StartTime > 3000) {
-			UpdateCompareFlag(false);
-			return 0;
-		}
-		if (!camFixed && CTimer::GetTimeInMilliseconds() - ajif2StartTime > 9000) {
-			TheCamera.RestoreWithJumpCut();
-			TheCamera.SetWideScreenOff();
-			CWorld::Players[0].MakePlayerSafe(false);
-			camFixed = true;
-		}
-	} else {
-		static uint32 resetCheck = 0;
-	}
-
-
-
-
-
-
-
-	
+				}
 	
 	if (command < 100)
 		retval = ProcessCommands0To99(command);
