@@ -202,16 +202,18 @@ int8 CRunningScript::ProcessCommands1000To1099(int32 command)
 	//	StoreParameters(&m_nIp, 1);
 		return 0;
 	*/
-	case COMMAND_SET_CHARS_CHATTING:
+		case COMMAND_SET_CHARS_CHATTING:
 	{
 		CollectParameters(&m_nIp, 3);
 		CPed* pPed1 = CPools::GetPedPool()->GetAt(ScriptParams[0]);
 		CPed* pPed2 = CPools::GetPedPool()->GetAt(ScriptParams[1]);
-		script_assert(pPed1 && pPed2);
-		pPed1->SetChat(pPed2, ScriptParams[2]);
-		pPed2->SetChat(pPed1, ScriptParams[2]);
+		if (pPed1 && pPed2) {
+			pPed1->SetChat(pPed2, ScriptParams[2]);
+			pPed2->SetChat(pPed1, ScriptParams[2]);
+		}
 		return 0;
 	}
+
 	//case COMMAND_MAKE_PLAYER_SAFE:
 	/*
 	case COMMAND_SET_CAR_STAYS_IN_CURRENT_LEVEL:
