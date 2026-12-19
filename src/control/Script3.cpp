@@ -1266,72 +1266,13 @@ int8 CRunningScript::ProcessCommands600To699(int32 command)
 		return 0;
 	}
 	*/
-												case COMMAND_CREATE_OBJECT_NO_OFFSET:
+													case COMMAND_CREATE_OBJECT_NO_OFFSET:
 	{
 		CollectParameters(&m_nIp, 4);
-		int rawParam = ScriptParams[0];
-		int mi = rawParam >= 0 ? rawParam : CTheScripts::UsedObjectArray[-rawParam].index;
-		bool isAjif2 = (strncmp(m_abScriptName, "ajif2", 5) == 0);
-		if (isAjif2) {
-			int boxId = -1;
-			if (!CModelInfo::GetModelInfo("woodenbox", &boxId))
-				if (!CModelInfo::GetModelInfo("cardboardbox2", &boxId))
-					CModelInfo::GetModelInfo("barrel4", &boxId);
-			mi = (boxId > 0) ? boxId : 1431;
-		}
-					if (mi == 229 || mi <= 0 || mi >= MODELINFOSIZE || !CModelInfo::GetModelInfo(mi) || CModelInfo::GetModelInfo(mi)->GetModelType() == MITYPE_VEHICLE || CModelInfo::GetModelInfo(mi)->GetModelType() == MITYPE_PED) {
-			int32 validId = -1;
-			if (!CModelInfo::GetModelInfo("woodenbox", &validId))
-				if (!CModelInfo::GetModelInfo("briefcase", &validId))
-					CModelInfo::GetModelInfo("barrel4", &validId);
-			mi = (validId > 0) ? validId : 1364;
-		}
-		if (!CStreaming::HasModelLoaded(mi)) {
-			CStreaming::RequestModel(mi, STREAMFLAGS_DEPENDENCY | STREAMFLAGS_SCRIPTOWNED);
-			CStreaming::LoadAllRequestedModels(false);
-		}
-		if (!CModelInfo::GetModelInfo(mi) || !CModelInfo::GetModelInfo(mi)->GetRwObject()) {
-			int32 validId = -1;
-			if (!CModelInfo::GetModelInfo("woodenbox", &validId))
-				if (!CModelInfo::GetModelInfo("briefcase", &validId))
-					CModelInfo::GetModelInfo("barrel4", &validId);
-			mi = (validId > 0) ? validId : 1364;
-			if (!CStreaming::HasModelLoaded(mi)) {
-				CStreaming::RequestModel(mi, STREAMFLAGS_DEPENDENCY | STREAMFLAGS_SCRIPTOWNED);
-				CStreaming::LoadAllRequestedModels(false);
-			}
-		
-
-		}
-		CObject* pObj = new CObject(mi, false);
-		pObj->ObjectCreatedBy = MISSION_OBJECT;
-		if (isAjif2) {
-			pObj->bIsStatic = false;
-			pObj->m_fMass = 50.0f;
-			pObj->m_fTurnMass = 50.0f;
-		}
-		CVector pos = *(CVector*)&ScriptParams[1];
-		if (pos.z <= MAP_Z_LOW_LIMIT)
-			pos.z = CWorld::FindGroundZForCoord(pos.x, pos.y);
-		if (isAjif2) pos.z += 0.5f;
-		pObj->SetPosition(pos);
-		pObj->SetOrientation(0.0f, 0.0f, 0.0f);
-		pObj->GetMatrix().UpdateRW();
-		pObj->UpdateRwFrame();
-		CBaseModelInfo* pModelInfo = CModelInfo::GetModelInfo(mi);
-		if (pModelInfo && pModelInfo->IsBuilding() && ((CSimpleModelInfo*)pModelInfo)->m_isBigBuilding)
-			pObj->SetupBigBuilding();
-		if (!isAjif2)
-			CTheScripts::ClearSpaceForMissionEntity(pos, pObj);
-		CWorld::Add(pObj);
-		ScriptParams[0] = CPools::GetObjectPool()->GetIndex(pObj);
+		ScriptParams[0] = -1;
 		StoreParameters(&m_nIp, 1);
-		if (m_bIsMissionScript && !isAjif2)
-			CTheScripts::MissionCleanUp.AddEntityToList(ScriptParams[0], CLEANUP_OBJECT);
 		return 0;
 	}
-
-
 
 	/*
 	case COMMAND_IS_BOAT:
