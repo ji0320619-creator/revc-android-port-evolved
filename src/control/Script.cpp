@@ -2161,13 +2161,18 @@ int8 CRunningScript::ProcessCommands100To199(int32 command)
 	case COMMAND_GENERATE_RANDOM_INT:
 		*GetPointerToScriptVariable(&m_nIp, VAR_GLOBAL) = CGeneral::GetRandomNumber();
 		return 0;
-	case COMMAND_CREATE_CHAR:
+		case COMMAND_CREATE_CHAR:
 	{
 		CollectParameters(&m_nIp, 5);
-				int32 mi = ScriptParams[2];
+		int32 mi = ScriptParams[1];
 		if (mi < 0 || mi >= MODELINFOSIZE || !CModelInfo::GetModelInfo(mi) || CModelInfo::GetModelInfo(mi)->GetModelType() != MITYPE_PED) {
-			ScriptParams[2] = MI_MALE01;
+			ScriptParams[1] = MI_MALE01;
 		}
+		if (!CStreaming::HasModelLoaded(ScriptParams[1])) {
+			CStreaming::RequestModel(ScriptParams[1], STREAMFLAGS_DEPENDENCY | STREAMFLAGS_SCRIPTOWNED);
+			CStreaming::LoadAllRequestedModels(false);
+		}
+
 		
 		switch (ScriptParams[1]) {
 		case MI_COP:
@@ -2397,13 +2402,18 @@ int8 CRunningScript::ProcessCommands100To199(int32 command)
 			CTheScripts::DrawDebugCube(x1, y1, z1, x2, y2, z2);
 		return 0;
 	}
-	case COMMAND_CREATE_CAR:
+		case COMMAND_CREATE_CAR:
 	{
 		CollectParameters(&m_nIp, 4);
-				int32 mi = ScriptParams[0];
+		int32 mi = ScriptParams[0];
 		if (mi < 0 || mi >= MODELINFOSIZE || !CModelInfo::GetModelInfo(mi) || CModelInfo::GetModelInfo(mi)->GetModelType() != MITYPE_VEHICLE) {
 			ScriptParams[0] = MI_HOTRING;
 		}
+		if (!CStreaming::HasModelLoaded(ScriptParams[0])) {
+			CStreaming::RequestModel(ScriptParams[0], STREAMFLAGS_DEPENDENCY | STREAMFLAGS_SCRIPTOWNED);
+			CStreaming::LoadAllRequestedModels(false);
+		}
+
 		
 		int32 handle;
 		if (CModelInfo::IsBoatModel(ScriptParams[0])) {
