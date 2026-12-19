@@ -1201,6 +1201,17 @@ int8 CRunningScript::ProcessCommands900To999(int32 command)
 {
 	char str[52];
 	char onscreen_str[KEY_LENGTH_IN_SCRIPT];
+		if (command == 932) {
+		CollectParameters(&m_nIp, 3);
+		CPed* pPed1 = CPools::GetPedPool()->GetAt(ScriptParams[0]);
+		CPed* pPed2 = CPools::GetPedPool()->GetAt(ScriptParams[1]);
+		if (pPed1 && pPed2) {
+			pPed1->SetChat(pPed2, ScriptParams[2]);
+			pPed2->SetChat(pPed1, ScriptParams[2]);
+		}
+		return 0;
+		}
+	
 	switch (command) {
 	case COMMAND_PRINT_STRING_IN_STRING_NOW:
 	{
