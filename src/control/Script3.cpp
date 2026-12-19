@@ -1351,7 +1351,11 @@ int8 CRunningScript::ProcessCommands600To699(int32 command)
 			CTheScripts::MissionCleanUp.AddEntityToList(ScriptParams[0], CLEANUP_OBJECT);
 		return 0;
 	}
-
+	if (command == 667) {
+		FILE* f = fopen("revc.log", "w");
+		if (f) { fprintf(f, "667 bytes: %02X %02X %02X %02X %02X %02X\n", CTheScripts::ScriptSpace[m_nIp], CTheScripts::ScriptSpace[m_nIp+1], CTheScripts::ScriptSpace[m_nIp+2], CTheScripts::ScriptSpace[m_nIp+3], CTheScripts::ScriptSpace[m_nIp+4], CTheScripts::ScriptSpace[m_nIp+5]); fclose(f); }
+	}
+	
 
 
 	/*
