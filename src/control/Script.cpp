@@ -1,4 +1,13 @@
 #include "common.h"
+#include <signal.h>
+static int32 g_lastScriptIp = 0;
+static int32 g_lastScriptCmd = 0;
+static char g_lastScriptName[16] = {0};
+static void ScriptCrashHandler(int sig) {
+	FILE* f = fopen("revc.log", "w");
+	if (f) { fprintf(f, "CRASH Script: %s | IP: %d | Cmd: %d\n", g_lastScriptName, g_lastScriptIp, g_lastScriptCmd); fclose(f); }
+	_exit(1);
+}
 
 #include "Script.h"
 #include "ScriptCommands.h"
@@ -1079,12 +1088,12 @@ static int8 SkipCleoCommand(CRunningScript* script, uint32* pIp, int32 command)
 	command &= 0x7FFF;
 #ifdef USE_ADVANCED_SCRIPT_DEBUG_OUTPUT
 	LogBeforeProcessingCommand(command);
-#endif
-		if (command == 79 || command == 535 || command == 661 || command == 996) {
-		FILE* f = fopen("revc.log", "w");
-		if (f) { fprintf(f, "IP: %d | Cmd: %d\n", m_nIp, command); fclose(f); }
-		}
-	
+#endif	static bool handlerInstalled = false;
+	if (!handlerInstalled) { signal(SIGSEGV, ScriptCrashHandler); signal(SIGABRT, ScriptCrashHandler); handlerInstalled = true; }
+	g_lastScriptIp = m_nIp;
+	g_lastScriptCmd = command;
+	strncpy(g_lastScriptName, m_abScriptName, 8);
+
 	if (command < 100)
 		retval = ProcessCommands0To99(command);
 	else if (command < 200)
