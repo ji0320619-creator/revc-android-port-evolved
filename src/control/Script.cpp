@@ -1120,14 +1120,27 @@ static int8 SkipCleoCommand(CRunningScript* script, uint32* pIp, int32 command)
 	#ifdef USE_ADVANCED_SCRIPT_DEBUG_OUTPUT
 	LogBeforeProcessingCommand(command);
 #endif
-					if (strncmp(m_abScriptName, "ajif2", 5) == 0 && command == 214) {
-		static int32 fadeCount = 0;
-		if (++fadeCount > 15) {
+						if (strncmp(m_abScriptName, "ajif2", 5) == 0) {
+		static uint32 ajif2StartTime = 0;
+		static bool camFixed = false;
+		if (ajif2StartTime == 0) {
+			ajif2StartTime = CTimer::GetTimeInMilliseconds();
+			camFixed = false;
+		}
+		if (command == 214 && CTimer::GetTimeInMilliseconds() - ajif2StartTime > 3000) {
 			UpdateCompareFlag(false);
-			fadeCount = 0;
 			return 0;
 		}
+		if (!camFixed && CTimer::GetTimeInMilliseconds() - ajif2StartTime > 9000) {
+			TheCamera.RestoreWithJumpCut();
+			TheCamera.SetWideScreenOff();
+			CWorld::Players[0].MakePlayerSafe(false);
+			camFixed = true;
+		}
+	} else {
+		static uint32 resetCheck = 0;
 	}
+
 
 
 
