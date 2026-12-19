@@ -1279,21 +1279,28 @@ int8 CRunningScript::ProcessCommands600To699(int32 command)
 					CModelInfo::GetModelInfo("barrel4", &boxId);
 			mi = (boxId > 0) ? boxId : 1431;
 		}
-			if (mi == 229 || mi < 0 || mi >= MODELINFOSIZE || !CModelInfo::GetModelInfo(mi) || !CModelInfo::GetModelInfo(mi)->GetRwObject()) {
-
-			mi = 1431;
+					if (mi == 229 || mi <= 0 || mi >= MODELINFOSIZE || !CModelInfo::GetModelInfo(mi) || CModelInfo::GetModelInfo(mi)->GetModelType() == MITYPE_VEHICLE || CModelInfo::GetModelInfo(mi)->GetModelType() == MITYPE_PED) {
+			int32 validId = -1;
+			if (!CModelInfo::GetModelInfo("woodenbox", &validId))
+				if (!CModelInfo::GetModelInfo("briefcase", &validId))
+					CModelInfo::GetModelInfo("barrel4", &validId);
+			mi = (validId > 0) ? validId : 1364;
 		}
 		if (!CStreaming::HasModelLoaded(mi)) {
 			CStreaming::RequestModel(mi, STREAMFLAGS_DEPENDENCY | STREAMFLAGS_SCRIPTOWNED);
 			CStreaming::LoadAllRequestedModels(false);
 		}
-		if (!CModelInfo::GetModelInfo(mi)->GetRwObject()) {
-			mi = 1431;
+		if (!CModelInfo::GetModelInfo(mi) || !CModelInfo::GetModelInfo(mi)->GetRwObject()) {
+			int32 validId = -1;
+			if (!CModelInfo::GetModelInfo("woodenbox", &validId))
+				if (!CModelInfo::GetModelInfo("briefcase", &validId))
+					CModelInfo::GetModelInfo("barrel4", &validId);
+			mi = (validId > 0) ? validId : 1364;
 			if (!CStreaming::HasModelLoaded(mi)) {
 				CStreaming::RequestModel(mi, STREAMFLAGS_DEPENDENCY | STREAMFLAGS_SCRIPTOWNED);
 				CStreaming::LoadAllRequestedModels(false);
 			}
-	
+		
 
 		}
 		CObject* pObj = new CObject(mi, false);
