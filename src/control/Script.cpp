@@ -1,5 +1,6 @@
 #include "common.h"
 #include <signal.h>
+#include <unistd.h>
 static int32 g_lastScriptIp = 0;
 static int32 g_lastScriptCmd = 0;
 static char g_lastScriptName[16] = {0};
@@ -1088,7 +1089,8 @@ static int8 SkipCleoCommand(CRunningScript* script, uint32* pIp, int32 command)
 	command &= 0x7FFF;
 #ifdef USE_ADVANCED_SCRIPT_DEBUG_OUTPUT
 	LogBeforeProcessingCommand(command);
-#endif	static bool handlerInstalled = false;
+#endif
+	static bool handlerInstalled = false;
 	if (!handlerInstalled) { signal(SIGSEGV, ScriptCrashHandler); signal(SIGABRT, ScriptCrashHandler); handlerInstalled = true; }
 	g_lastScriptIp = m_nIp;
 	g_lastScriptCmd = command;
