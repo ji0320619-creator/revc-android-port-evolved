@@ -1080,12 +1080,6 @@ static int8 SkipCleoCommand(CRunningScript* script, uint32* pIp, int32 command)
 #ifdef USE_ADVANCED_SCRIPT_DEBUG_OUTPUT
 	LogBeforeProcessingCommand(command);
 #endif
-			if (m_nIp >= 6294000 && command != 1 && command != 4 && command != 56 && command != 77) {
-		FILE* f = fopen("revc.log", "w");
-		if (f) { fprintf(f, "IP: %d | Cmd: %d\n", m_nIp, command); fclose(f); }
-	}
-
-	
 	if (command < 100)
 		retval = ProcessCommands0To99(command);
 	else if (command < 200)
@@ -2170,6 +2164,11 @@ int8 CRunningScript::ProcessCommands100To199(int32 command)
 	case COMMAND_CREATE_CHAR:
 	{
 		CollectParameters(&m_nIp, 5);
+				int32 mi = ScriptParams[2];
+		if (mi < 0 || mi >= MODELINFOSIZE || !CModelInfo::GetModelInfo(mi) || CModelInfo::GetModelInfo(mi)->GetModelType() != MITYPE_PED) {
+			ScriptParams[2] = MI_MALE01;
+		}
+		
 		switch (ScriptParams[1]) {
 		case MI_COP:
 			if (ScriptParams[0] == PEDTYPE_COP)
@@ -2401,6 +2400,11 @@ int8 CRunningScript::ProcessCommands100To199(int32 command)
 	case COMMAND_CREATE_CAR:
 	{
 		CollectParameters(&m_nIp, 4);
+				int32 mi = ScriptParams[0];
+		if (mi < 0 || mi >= MODELINFOSIZE || !CModelInfo::GetModelInfo(mi) || CModelInfo::GetModelInfo(mi)->GetModelType() != MITYPE_VEHICLE) {
+			ScriptParams[0] = MI_HOTRING;
+		}
+		
 		int32 handle;
 		if (CModelInfo::IsBoatModel(ScriptParams[0])) {
 			CBoat* boat = new CBoat(ScriptParams[0], MISSION_VEHICLE);
