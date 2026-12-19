@@ -3236,6 +3236,15 @@ int8 CRunningScript::ProcessCommands200To299(int32 command)
 	case COMMAND_CREATE_CHAR_INSIDE_CAR:
 	{
 		CollectParameters(&m_nIp, 3);
+				int32 mi = ScriptParams[2];
+		if (mi < 0 || mi >= MODELINFOSIZE || !CModelInfo::GetModelInfo(mi) || CModelInfo::GetModelInfo(mi)->GetModelType() != MITYPE_PED) {
+			ScriptParams[2] = MI_MALE01;
+		}
+		if (!CStreaming::HasModelLoaded(ScriptParams[2])) {
+			CStreaming::RequestModel(ScriptParams[2], STREAMFLAGS_DEPENDENCY | STREAMFLAGS_SCRIPTOWNED);
+			CStreaming::LoadAllRequestedModels(false);
+		}
+		
 		CVehicle* pVehicle = CPools::GetVehiclePool()->GetAt(ScriptParams[0]);
 		script_assert(pVehicle);
 		switch (ScriptParams[2]) {
