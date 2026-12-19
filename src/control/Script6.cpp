@@ -462,6 +462,9 @@ int8 CRunningScript::ProcessCommands1000To1099(int32 command)
 	{
 		CollectParameters(&m_nIp, 2);
 		CPed* pPed = CPools::GetPedPool()->GetAt(ScriptParams[0]);
+				if (!pPed)
+			return 0;
+			
 		switch (ScriptParams[1]) {
 		case SCRIPT_SOUND_CHUNKY_RUN_SHOUT:
 			pPed->Say(SOUND_PED_FLEE_RUN);
