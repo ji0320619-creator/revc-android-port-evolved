@@ -279,15 +279,20 @@ int8 CRunningScript::ProcessCommands1000To1099(int32 command)
 		CStats::RegisterLongestFlightInDodo(ScriptParams[0]);
 		return 0;
 	*/
-	case COMMAND_GET_OFFSET_FROM_CAR_IN_WORLD_COORDS:
+		case COMMAND_GET_OFFSET_FROM_OBJECT_IN_WORLD_COORDS:
 	{
 		CollectParameters(&m_nIp, 4);
-		CVehicle* pVehicle = CPools::GetVehiclePool()->GetAt(ScriptParams[0]);
-		script_assert(pVehicle);
-		CVector result = Multiply3x3(pVehicle->GetMatrix(), *(CVector*)&ScriptParams[1]) + pVehicle->GetPosition();
-		*(CVector*)&ScriptParams[0] = result;
+		CObject* pObject = CPools::GetObjectPool()->GetAt(ScriptParams[0]);
+		if (pObject) {
+			CVector result = Multiply3x3(pObject->GetMatrix(), *(CVector*)&ScriptParams[1]) + pObject->GetPosition();
+			*(CVector*)&ScriptParams[0] = result;
+		} else {
+			*(CVector*)&ScriptParams[0] = *(CVector*)&ScriptParams[1];
+		}
 		StoreParameters(&m_nIp, 3);
 		return 0;
+	}
+
 	}
 	case COMMAND_SET_TOTAL_NUMBER_OF_KILL_FRENZIES:
 		CollectParameters(&m_nIp, 1);
@@ -410,14 +415,15 @@ int8 CRunningScript::ProcessCommands1000To1099(int32 command)
 		CGameLogic::ClearShortCut();
 		return 0;
 	}
-	case COMMAND_SET_OBJECT_DRAW_LAST:
+		case COMMAND_SET_OBJECT_DRAW_LAST:
 	{
 		CollectParameters(&m_nIp, 2);
 		CObject* pObject = CPools::GetObjectPool()->GetAt(ScriptParams[0]);
-		script_assert(pObject);
-		pObject->bDrawLast = !!ScriptParams[1];
+		if (pObject)
+			pObject->bDrawLast = !!ScriptParams[1];
 		return 0;
 	}
+
 	case COMMAND_GET_AMMO_IN_PLAYER_WEAPON:
 	{
 		CollectParameters(&m_nIp, 2);
@@ -956,21 +962,23 @@ int8 CRunningScript::ProcessCommands1100To1199(int32 command)
 		CPad::GetPad(0)->SetEnablePlayerControls(PLAYERCONTROL_CAMERA);
 		return 0;
 	*/
-	case COMMAND_SET_OBJECT_ROTATION:
+		case COMMAND_SET_OBJECT_ROTATION:
 	{
 		CollectParameters(&m_nIp, 4);
 		CObject* pObject = CPools::GetObjectPool()->GetAt(ScriptParams[0]);
-		script_assert(pObject);
-		CWorld::Remove(pObject);
-		pObject->SetOrientation(
-			DEGTORAD(*(float*)&ScriptParams[1]),
-			DEGTORAD(*(float*)&ScriptParams[2]),
-			DEGTORAD(*(float*)&ScriptParams[3]));
-		pObject->GetMatrix().UpdateRW();
-		pObject->UpdateRwFrame();
-		CWorld::Add(pObject);
+		if (pObject) {
+			CWorld::Remove(pObject);
+			pObject->SetOrientation(
+				DEGTORAD(*(float*)&ScriptParams[1]),
+				DEGTORAD(*(float*)&ScriptParams[2]),
+				DEGTORAD(*(float*)&ScriptParams[3]));
+			pObject->GetMatrix().UpdateRW();
+			pObject->UpdateRwFrame();
+			CWorld::Add(pObject);
+		}
 		return 0;
 	}
+
 	case COMMAND_GET_DEBUG_CAMERA_COORDINATES:
 		*(CVector*)&ScriptParams[0] = TheCamera.Cams[2].Source;
 		StoreParameters(&m_nIp, 3);
@@ -1668,14 +1676,15 @@ int8 CRunningScript::ProcessCommands1100To1199(int32 command)
 		StoreParameters(&m_nIp, 1);
 		return 0;
 	}
-	case COMMAND_START_OBJECT_ON_PATH:
+		case COMMAND_START_OBJECT_ON_PATH:
 	{
 		CollectParameters(&m_nIp, 2);
 		CObject *pObj = CPools::GetObjectPool()->GetAt(ScriptParams[0]);
-		assert(pObj);
-		CScriptPaths::aArray[ScriptParams[1]].SetObjectToControl(pObj);
+		if (pObj)
+			CScriptPaths::aArray[ScriptParams[1]].SetObjectToControl(pObj);
 		return 0;
 	}
+
 	case COMMAND_SET_OBJECT_PATH_SPEED:
 	{
 		CollectParameters(&m_nIp, 2);
