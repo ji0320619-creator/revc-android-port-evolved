@@ -1274,33 +1274,32 @@ int8 CRunningScript::ProcessCommands600To699(int32 command)
 		return 0;
 	}
 	*/
-																	case COMMAND_CREATE_OBJECT_NO_OFFSET:
+																		case COMMAND_CREATE_OBJECT_NO_OFFSET:
 	{
 		CollectParameters(&m_nIp, 4);
 		int32 mi = ScriptParams[0];
 		if (mi < 0) {
 			int32 idx = -mi;
-			if (idx >= ARRAY_SIZE(CTheScripts::UsedObjectArray)) {
-				ScriptParams[0] = -1;
-				StoreParameters(&m_nIp, 1);
-				return 0;
-			}
-			mi = CTheScripts::UsedObjectArray[idx].index;
+			if (idx < ARRAY_SIZE(CTheScripts::UsedObjectArray))
+				mi = CTheScripts::UsedObjectArray[idx].index;
+			else
+				mi = -1;
 		}
 		CBaseModelInfo* pModelInfo = (mi > 0 && mi < MODELINFOSIZE) ? CModelInfo::GetModelInfo(mi) : nil;
-		if (!pModelInfo || (pModelInfo->GetModelType() != MITYPE_SIMPLE && pModelInfo->GetModelType() != MITYPE_TIME)) {
-			ScriptParams[0] = -1;
-			StoreParameters(&m_nIp, 1);
-			return 0;
+		if (!pModelInfo || pModelInfo->GetModelType() == MITYPE_VEHICLE || pModelInfo->GetModelType() == MITYPE_PED) {
+			mi = MI_BRIEFCASE;
+			pModelInfo = CModelInfo::GetModelInfo(mi);
 		}
 		if (!CStreaming::HasModelLoaded(mi)) {
 			CStreaming::RequestModel(mi, STREAMFLAGS_DEPENDENCY | STREAMFLAGS_SCRIPTOWNED);
 			CStreaming::LoadAllRequestedModels(false);
 		}
-		if (!pModelInfo->GetRwObject() || !pModelInfo->GetColModel()) {
-			ScriptParams[0] = -1;
-			StoreParameters(&m_nIp, 1);
-			return 0;
+		if (!pModelInfo || !pModelInfo->GetRwObject()) {
+			mi = MI_BRIEFCASE;
+			if (!CStreaming::HasModelLoaded(mi)) {
+				CStreaming::RequestModel(mi, STREAMFLAGS_DEPENDENCY | STREAMFLAGS_SCRIPTOWNED);
+				CStreaming::LoadAllRequestedModels(false);
+			}
 		}
 		CObject* pObj = new CObject(mi, false);
 		if (!pObj) {
@@ -1323,6 +1322,8 @@ int8 CRunningScript::ProcessCommands600To699(int32 command)
 			CTheScripts::MissionCleanUp.AddEntityToList(ScriptParams[0], CLEANUP_OBJECT);
 		return 0;
 	}
+
+
 
 
 	/*
