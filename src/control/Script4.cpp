@@ -214,12 +214,15 @@ int8 CRunningScript::ProcessCommands800To899(int32 command)
 			TheCamera.SetZoomValueCamStringScript(ScriptParams[0]);
 		return 0;
 	}
-	case COMMAND_CREATE_PICKUP_WITH_AMMO:
+		case COMMAND_CREATE_PICKUP_WITH_AMMO:
 	{
 		CollectParameters(&m_nIp, 6);
 		int16 model = ScriptParams[0];
 		if (model < 0)
 			model = CTheScripts::UsedObjectArray[-model].index;
+		if (model <= 0 || model >= MODELINFOSIZE || !CModelInfo::GetModelInfo(model) || !CModelInfo::GetModelInfo(model)->GetRwObject()) {
+			model = MI_BOMB;
+		}
 		CVector pos = *(CVector*)&ScriptParams[3];
 		if (pos.z <= MAP_Z_LOW_LIMIT)
 			pos.z = CWorld::FindGroundZForCoord(pos.x, pos.y) + PICKUP_PLACEMENT_OFFSET;
@@ -228,6 +231,7 @@ int8 CRunningScript::ProcessCommands800To899(int32 command)
 		StoreParameters(&m_nIp, 1);
 		return 0;
 	}
+
 	case COMMAND_SET_CAR_RAM_CAR:
 	{
 		CollectParameters(&m_nIp, 2);
