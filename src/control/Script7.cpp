@@ -1277,14 +1277,15 @@ int8 CRunningScript::ProcessCommands1300To1399(int32 command)
 		CExplosion::AddExplosion(nil, nil, (eExplosionType)ScriptParams[3], *(CVector*)&ScriptParams[0], 0, false);
 		return 0;
 	}
-	case COMMAND_SET_OBJECT_AREA_VISIBLE:
+		case COMMAND_SET_OBJECT_AREA_VISIBLE:
 	{
 		CollectParameters(&m_nIp, 2);
 		CObject* pObject = CPools::GetObjectPool()->GetAt(ScriptParams[0]);
-		script_assert(pObject);
-		pObject->m_area = ScriptParams[1];
+		if (pObject)
+			pObject->m_area = ScriptParams[1];
 		return 0;
 	}
+
 	//case COMMAND_WAS_VEHICLE_EVER_POLICE:
 	case COMMAND_SET_CHAR_NEVER_TARGETTED:
 	{
