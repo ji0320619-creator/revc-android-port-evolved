@@ -233,12 +233,19 @@ int8 CRunningScript::ProcessCommands500To599(int32 command)
 		return 0;
 	}
 	//case COMMAND_SET_CHAR_OBJ_GOTO_COORD_IN_CAR:
-	case COMMAND_CREATE_PICKUP:
+		case COMMAND_CREATE_PICKUP:
 	{
 		CollectParameters(&m_nIp, 5);
 		int16 model = ScriptParams[0];
 		if (model < 0)
 			model = CTheScripts::UsedObjectArray[-model].index;
+		if (model <= 0 || model >= MODELINFOSIZE || !CModelInfo::GetModelInfo(model) || !CModelInfo::GetModelInfo(model)->GetRwObject()) {
+			model = MI_BOMB;
+		}
+		if (!CStreaming::HasModelLoaded(model)) {
+			CStreaming::RequestModel(model, STREAMFLAGS_DEPENDENCY | STREAMFLAGS_SCRIPTOWNED);
+			CStreaming::LoadAllRequestedModels(false);
+		}
 		CVector pos = *(CVector*)&ScriptParams[2];
 		if (pos.z <= MAP_Z_LOW_LIMIT)
 			pos.z = CWorld::FindGroundZForCoord(pos.x, pos.y) + PICKUP_PLACEMENT_OFFSET;
@@ -247,6 +254,7 @@ int8 CRunningScript::ProcessCommands500To599(int32 command)
 		StoreParameters(&m_nIp, 1);
 		return 0;
 	}
+
 	case COMMAND_HAS_PICKUP_BEEN_COLLECTED:
 		CollectParameters(&m_nIp, 1);
 		UpdateCompareFlag(CPickups::IsPickUpPickedUp(ScriptParams[0]) != 0);
