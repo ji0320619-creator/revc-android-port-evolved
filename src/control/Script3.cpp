@@ -1266,10 +1266,19 @@ int8 CRunningScript::ProcessCommands600To699(int32 command)
 		return 0;
 	}
 	*/
-																case COMMAND_CREATE_OBJECT_NO_OFFSET:
+																	case COMMAND_CREATE_OBJECT_NO_OFFSET:
 	{
 		CollectParameters(&m_nIp, 4);
-		int32 mi = ScriptParams[0] >= 0 ? ScriptParams[0] : CTheScripts::UsedObjectArray[-ScriptParams[0]].index;
+		int32 mi = ScriptParams[0];
+		if (mi < 0) {
+			int32 idx = -mi;
+			if (idx >= ARRAY_SIZE(CTheScripts::UsedObjectArray)) {
+				ScriptParams[0] = -1;
+				StoreParameters(&m_nIp, 1);
+				return 0;
+			}
+			mi = CTheScripts::UsedObjectArray[idx].index;
+		}
 		CBaseModelInfo* pModelInfo = (mi > 0 && mi < MODELINFOSIZE) ? CModelInfo::GetModelInfo(mi) : nil;
 		if (!pModelInfo || (pModelInfo->GetModelType() != MITYPE_SIMPLE && pModelInfo->GetModelType() != MITYPE_TIME)) {
 			ScriptParams[0] = -1;
@@ -1286,6 +1295,11 @@ int8 CRunningScript::ProcessCommands600To699(int32 command)
 			return 0;
 		}
 		CObject* pObj = new CObject(mi, false);
+		if (!pObj) {
+			ScriptParams[0] = -1;
+			StoreParameters(&m_nIp, 1);
+			return 0;
+		}
 		pObj->ObjectCreatedBy = MISSION_OBJECT;
 		CVector pos = *(CVector*)&ScriptParams[1];
 		if (pos.z <= MAP_Z_LOW_LIMIT)
