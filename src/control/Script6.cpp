@@ -283,7 +283,20 @@ int8 CRunningScript::ProcessCommands1000To1099(int32 command)
 		StoreParameters(&m_nIp, 3);
 		return 0;
 	}
-
+	case COMMAND_GET_OFFSET_FROM_CAR_IN_WORLD_COORDS:
+	{
+		CollectParameters(&m_nIp, 4);
+		CVehicle* pVehicle = CPools::GetVehiclePool()->GetAt(ScriptParams[0]);
+		if (pVehicle) {
+			CVector result = Multiply3x3(pVehicle->GetMatrix(), *(CVector*)&ScriptParams[1]) + pVehicle->GetPosition();
+			*(CVector*)&ScriptParams[0] = result;
+		} else {
+			*(CVector*)&ScriptParams[0] = *(CVector*)&ScriptParams[1];
+		}
+		StoreParameters(&m_nIp, 3);
+		return 0;
+	}
+		
 	
 	case COMMAND_SET_TOTAL_NUMBER_OF_KILL_FRENZIES:
 		CollectParameters(&m_nIp, 1);
