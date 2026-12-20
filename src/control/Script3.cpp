@@ -246,9 +246,11 @@ int8 CRunningScript::ProcessCommands500To599(int32 command)
 			CStreaming::RequestModel(model, STREAMFLAGS_DEPENDENCY | STREAMFLAGS_SCRIPTOWNED);
 			CStreaming::LoadAllRequestedModels(false);
 		}
-		CVector pos = *(CVector*)&ScriptParams[2];
-		if (pos.z <= MAP_Z_LOW_LIMIT)
-			pos.z = CWorld::FindGroundZForCoord(pos.x, pos.y) + PICKUP_PLACEMENT_OFFSET;
+				CVector pos = *(CVector*)&ScriptParams[2];
+		float groundZ = CWorld::FindGroundZForCoord(pos.x, pos.y);
+		if (pos.z <= MAP_Z_LOW_LIMIT || pos.z < groundZ)
+			pos.z = groundZ + 0.5f;
+
 		CPickups::GetActualPickupIndex(CollectNextParameterWithoutIncreasingPC(m_nIp));
 		ScriptParams[0] = CPickups::GenerateNewOne(pos, model, ScriptParams[1], 0);
 		StoreParameters(&m_nIp, 1);
