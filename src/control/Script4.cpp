@@ -1171,14 +1171,15 @@ int8 CRunningScript::ProcessCommands800To899(int32 command)
 		pObject->SetMoveSpeed(*(CVector*)&ScriptParams[1] * METERS_PER_SECOND_TO_GAME_SPEED);
 		return 0;
 	}
-	case COMMAND_SET_OBJECT_COLLISION:
+		case COMMAND_SET_OBJECT_COLLISION:
 	{
 		CollectParameters(&m_nIp, 2);
 		CObject* pObject = CPools::GetObjectPool()->GetAt(ScriptParams[0]);
-		script_assert(pObject);
-		pObject->bUsesCollision = (ScriptParams[1] != 0);
+		if (pObject)
+			pObject->bUsesCollision = (ScriptParams[1] != 0);
 		return 0;
 	}
+
 	case COMMAND_IS_ICECREAM_JINGLE_ON:
 	{
 		CollectParameters(&m_nIp, 1);
@@ -1364,7 +1365,7 @@ int8 CRunningScript::ProcessCommands900To999(int32 command)
 		CTheScripts::RemoveScriptTextureDictionary();
 		return 0;
 	}
-		case COMMAND_SET_OBJECT_DYNAMIC:
+			case COMMAND_SET_OBJECT_DYNAMIC:
 	{
 		CollectParameters(&m_nIp, 2);
 		CObject* pObject = CPools::GetObjectPool()->GetAt(ScriptParams[0]);
@@ -1374,8 +1375,7 @@ int8 CRunningScript::ProcessCommands900To999(int32 command)
 					pObject->SetIsStatic(false);
 					pObject->AddToMovingList();
 				}
-			}
-			else {
+			} else {
 				if (!pObject->bIsStatic) {
 					pObject->SetIsStatic(true);
 					pObject->RemoveFromMovingList();
