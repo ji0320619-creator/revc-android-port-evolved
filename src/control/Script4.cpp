@@ -2124,17 +2124,24 @@ int8 CRunningScript::ProcessCommands900To999(int32 command)
 		return 0;
 	}
 	*/
-	case COMMAND_ADD_BLIP_FOR_PICKUP:
+		case COMMAND_ADD_BLIP_FOR_PICKUP:
 	{
 		CollectParameters(&m_nIp, 1);
-		CObject* pObject = CPickups::aPickUps[CPickups::GetActualPickupIndex(ScriptParams[0])].m_pObject;
+		int32 pickupIdx = CPickups::GetActualPickupIndex(ScriptParams[0]);
+		CObject* pObject = (pickupIdx >= 0 && pickupIdx < NUMPICKUPS) ? CPickups::aPickUps[pickupIdx].m_pObject : nil;
 		CRadar::GetActualBlipArrayIndex(CollectNextParameterWithoutIncreasingPC(m_nIp));
+		if (!pObject) {
+			ScriptParams[0] = -1;
+			StoreParameters(&m_nIp, 1);
+			return 0;
+		}
 		int handle = CRadar::SetEntityBlip(BLIP_OBJECT, CPools::GetObjectPool()->GetIndex(pObject), 6, BLIP_DISPLAY_BOTH);
 		CRadar::ChangeBlipScale(handle, 3);
 		ScriptParams[0] = handle;
 		StoreParameters(&m_nIp, 1);
 		return 0;
 	}
+
 	/*
 	case COMMAND_ADD_SPRITE_BLIP_FOR_PICKUP:
 	{
