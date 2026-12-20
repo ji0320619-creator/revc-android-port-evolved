@@ -1301,14 +1301,15 @@ int8 CRunningScript::ProcessCommands900To999(int32 command)
 		CTimer::Update();
 #endif
 		return 0;
-	case COMMAND_ADD_TO_OBJECT_VELOCITY:
+		case COMMAND_ADD_TO_OBJECT_VELOCITY:
 	{
 		CollectParameters(&m_nIp, 4);
 		CObject* pObject = CPools::GetObjectPool()->GetAt(ScriptParams[0]);
-		script_assert(pObject);
-		pObject->AddToMoveSpeed(*(CVector*)&ScriptParams[1] * METERS_PER_SECOND_TO_GAME_SPEED);
+		if (pObject)
+			pObject->AddToMoveSpeed(*(CVector*)&ScriptParams[1] * METERS_PER_SECOND_TO_GAME_SPEED);
 		return 0;
 	}
+
 	case COMMAND_DRAW_SPRITE:
 	{
 		CollectParameters(&m_nIp, 9);
@@ -1363,25 +1364,27 @@ int8 CRunningScript::ProcessCommands900To999(int32 command)
 		CTheScripts::RemoveScriptTextureDictionary();
 		return 0;
 	}
-	case COMMAND_SET_OBJECT_DYNAMIC:
+		case COMMAND_SET_OBJECT_DYNAMIC:
 	{
 		CollectParameters(&m_nIp, 2);
 		CObject* pObject = CPools::GetObjectPool()->GetAt(ScriptParams[0]);
-		script_assert(pObject);
-		if (ScriptParams[1]) {
-			if (pObject->bIsStatic) {
-				pObject->SetIsStatic(false);
-				pObject->AddToMovingList();
+		if (pObject) {
+			if (ScriptParams[1]) {
+				if (pObject->bIsStatic) {
+					pObject->SetIsStatic(false);
+					pObject->AddToMovingList();
+				}
 			}
-		}
-		else {
-			if (!pObject->bIsStatic) {
-				pObject->SetIsStatic(true);
-				pObject->RemoveFromMovingList();
+			else {
+				if (!pObject->bIsStatic) {
+					pObject->SetIsStatic(true);
+					pObject->RemoveFromMovingList();
+				}
 			}
 		}
 		return 0;
 	}
+
 	/*
 	case COMMAND_SET_CHAR_ANIM_SPEED:
 	{
