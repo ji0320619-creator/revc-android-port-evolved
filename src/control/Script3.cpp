@@ -1266,11 +1266,38 @@ int8 CRunningScript::ProcessCommands600To699(int32 command)
 		return 0;
 	}
 	*/
-													case COMMAND_CREATE_OBJECT_NO_OFFSET:
+														case COMMAND_CREATE_OBJECT_NO_OFFSET:
 	{
 		CollectParameters(&m_nIp, 4);
-		ScriptParams[0] = -1;
+		int32 mi = ScriptParams[0] >= 0 ? ScriptParams[0] : CTheScripts::UsedObjectArray[-ScriptParams[0]].index;
+		if (mi <= 0 || mi >= MODELINFOSIZE || !CModelInfo::GetModelInfo(mi) || CModelInfo::GetModelInfo(mi)->GetModelType() == MITYPE_VEHICLE || CModelInfo::GetModelInfo(mi)->GetModelType() == MITYPE_PED) {
+			mi = 1364;
+		}
+		if (!CStreaming::HasModelLoaded(mi)) {
+			CStreaming::RequestModel(mi, STREAMFLAGS_DEPENDENCY | STREAMFLAGS_SCRIPTOWNED);
+			CStreaming::LoadAllRequestedModels(false);
+		}
+		if (!CModelInfo::GetModelInfo(mi) || !CModelInfo::GetModelInfo(mi)->GetRwObject()) {
+			mi = 1364;
+			if (!CStreaming::HasModelLoaded(mi)) {
+				CStreaming::RequestModel(mi, STREAMFLAGS_DEPENDENCY | STREAMFLAGS_SCRIPTOWNED);
+				CStreaming::LoadAllRequestedModels(false);
+			}
+		}
+		CObject* pObj = new CObject(mi, false);
+		pObj->ObjectCreatedBy = MISSION_OBJECT;
+		CVector pos = *(CVector*)&ScriptParams[1];
+		if (pos.z <= MAP_Z_LOW_LIMIT)
+			pos.z = CWorld::FindGroundZForCoord(pos.x, pos.y);
+		pObj->SetPosition(pos);
+		pObj->SetOrientation(0.0f, 0.0f, 0.0f);
+		pObj->GetMatrix().UpdateRW();
+		pObj->UpdateRwFrame();
+		CWorld::Add(pObj);
+		ScriptParams[0] = CPools::GetObjectPool()->GetIndex(pObj);
 		StoreParameters(&m_nIp, 1);
+		if (m_bIsMissionScript)
+			CTheScripts::MissionCleanUp.AddEntityToList(ScriptParams[0], CLEANUP_OBJECT);
 		return 0;
 	}
 
