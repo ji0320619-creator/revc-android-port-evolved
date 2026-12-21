@@ -183,6 +183,20 @@ CPickup::GiveUsAPickUpObject(CObject **ppObject, CObject **ppExtraObject, int32 
 	CObject *&extraObject = *ppExtraObject;
 
 	object = extraObject = nil;
+	if (m_eModelIndex <= 0 || m_eModelIndex >= MODELINFOSIZE || !CModelInfo::GetModelInfo(m_eModelIndex)) {
+		m_eModelIndex = MI_BRIEFCASE;
+	}
+	if (!CStreaming::HasModelLoaded(m_eModelIndex)) {
+		CStreaming::RequestModel(m_eModelIndex, STREAMFLAGS_DEPENDENCY | STREAMFLAGS_SCRIPTOWNED);
+		CStreaming::LoadAllRequestedModels(false);
+	}
+	if (!CModelInfo::GetModelInfo(m_eModelIndex) || !CModelInfo::GetModelInfo(m_eModelIndex)->GetRwObject()) {
+		m_eModelIndex = MI_BRIEFCASE;
+		if (!CStreaming::HasModelLoaded(m_eModelIndex)) {
+			CStreaming::RequestModel(m_eModelIndex, STREAMFLAGS_DEPENDENCY | STREAMFLAGS_SCRIPTOWNED);
+			CStreaming::LoadAllRequestedModels(false);
+		}
+	}
 
 	int32 modelId = -1;
 	if (CModelInfo::GetModelInfo(m_eModelIndex)->GetModelType() == MITYPE_WEAPON) {
@@ -926,7 +940,8 @@ CPickups::WeaponForModel(int32 model)
 	if (model == MI_PICKUP_BODYARMOUR) return WEAPONTYPE_ARMOUR;
 	if (model == MI_PICKUP_HEALTH) return WEAPONTYPE_HEALTH;
 	if (model == MI_PICKUP_ADRENALINE) return WEAPONTYPE_ARMOUR;
-	if (model == -1) return WEAPONTYPE_UNARMED;
+		if (model == -1 || model == MI_BRIEFCASE) return WEAPONTYPE_UNARMED;
+
 	return ((CWeaponModelInfo*)CModelInfo::GetModelInfo(model))->GetWeaponInfo();
 }
 
