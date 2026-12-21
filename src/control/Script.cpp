@@ -3048,9 +3048,14 @@ int8 CRunningScript::ProcessCommands200To299(int32 command)
 		CObject* pObj = new CObject(mi, false);
 		pObj->ObjectCreatedBy = MISSION_OBJECT;
 		CVector pos = *(CVector*)&ScriptParams[1];
-				if (pos.x > -850.0f && pos.x < -600.0f && pos.y > 450.0f && pos.y < 680.0f) {
-			printf("[DTHRG_DEBUG] CREATE_OBJECT orig=%d mi=%d pos=(%.1f, %.1f, %.1f)\n", ScriptParams[0], mi, pos.x, pos.y, pos.z);
-				}
+						if (pos.x > -850.0f && pos.x < -600.0f && pos.y > 450.0f && pos.y < 680.0f) {
+			static wchar msg[128];
+			char tmp[128];
+			sprintf(tmp, "OBJ orig:%d mi:%d z:%.1f", ScriptParams[0], mi, pos.z);
+			AsciiToUnicode(tmp, msg);
+			CHud::SetHelpMessage(msg, true, false);
+		}
+
 		
 		if (pos.z <= MAP_Z_LOW_LIMIT)
 			pos.z = CWorld::FindGroundZForCoord(pos.x, pos.y);
