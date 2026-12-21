@@ -249,19 +249,14 @@ int8 CRunningScript::ProcessCommands500To599(int32 command)
 			}
 		}
 		CVector pos = *(CVector*)&ScriptParams[2];
-						if (pos.x > -850.0f && pos.x < -600.0f && pos.y > 450.0f && pos.y < 680.0f) {
+								if (ScriptParams[0] < 0) {
 			static wchar msg[128];
 			char tmp[128];
-			sprintf(tmp, "PKP orig:%d mod:%d type:%d", ScriptParams[0], model, ScriptParams[1]);
+			sprintf(tmp, "OBJ_NOFF orig:%d mi:%d z:%.1f", ScriptParams[0], mi, pos.z);
 			AsciiToUnicode(tmp, msg);
 			CHud::SetHelpMessage(msg, true, false);
 		}
 
-		
-				if (pos.x > -760.0f && pos.x < -640.0f && pos.y > 520.0f && pos.y < 640.0f) {
-			model = MI_BRIEFCASE;
-			ScriptParams[1] = PICKUP_ONCE;
-				}
 		
 		float groundZ = CWorld::FindGroundZForCoord(pos.x, pos.y);
 		if (pos.z <= MAP_Z_LOW_LIMIT)
