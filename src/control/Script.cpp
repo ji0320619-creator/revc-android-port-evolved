@@ -3031,37 +3031,26 @@ int8 CRunningScript::ProcessCommands200To299(int32 command)
 	{
 		CollectParameters(&m_nIp, 4);
 		int mi = ScriptParams[0] >= 0 ? ScriptParams[0] : CTheScripts::UsedObjectArray[-ScriptParams[0]].index;
-		bool isAjif2 = (strncmp(m_abScriptName, "ajif2", 5) == 0);
-		if (isAjif2) {
-			int boxId = -1;
-			if (!CModelInfo::GetModelInfo("woodenbox", &boxId))
-				if (!CModelInfo::GetModelInfo("cardboardbox2", &boxId))
-					CModelInfo::GetModelInfo("barrel4", &boxId);
-			if (boxId > 0) mi = boxId;
-		}
-		if (mi <= 0 || mi >= MODELINFOSIZE || !CModelInfo::GetModelInfo(mi)) {
-			mi = 1364;
+				if (mi <= 0 || mi >= MODELINFOSIZE || !CModelInfo::GetModelInfo(mi)) {
+			mi = 1210;
 		}
 		if (!CStreaming::HasModelLoaded(mi)) {
 			CStreaming::RequestModel(mi, STREAMFLAGS_DEPENDENCY | STREAMFLAGS_SCRIPTOWNED);
 			CStreaming::LoadAllRequestedModels(false);
 		}
-		if (!CModelInfo::GetModelInfo(mi)->GetRwObject()) {
-			mi = 1364;
+		if (!CModelInfo::GetModelInfo(mi) || !CModelInfo::GetModelInfo(mi)->GetRwObject()) {
+			mi = 1210;
 			if (!CStreaming::HasModelLoaded(mi)) {
 				CStreaming::RequestModel(mi, STREAMFLAGS_DEPENDENCY | STREAMFLAGS_SCRIPTOWNED);
 				CStreaming::LoadAllRequestedModels(false);
 			}
-		
+		}
+
 
 		}
 		CObject* pObj = new CObject(mi, false);
 		pObj->ObjectCreatedBy = MISSION_OBJECT;
-		if (isAjif2) {
-			pObj->bIsStatic = false;
-			pObj->m_fMass = 50.0f;
-			pObj->m_fTurnMass = 50.0f;
-		}
+		
 		CVector pos = *(CVector*)&ScriptParams[1];
 		if (pos.z <= MAP_Z_LOW_LIMIT)
 			pos.z = CWorld::FindGroundZForCoord(pos.x, pos.y);
@@ -3073,12 +3062,12 @@ int8 CRunningScript::ProcessCommands200To299(int32 command)
 		CBaseModelInfo* pModelInfo = CModelInfo::GetModelInfo(mi);
 		if (pModelInfo && pModelInfo->IsBuilding() && ((CSimpleModelInfo*)pModelInfo)->m_isBigBuilding)
 			pObj->SetupBigBuilding();
-		if (!isAjif2)
+		
 			CTheScripts::ClearSpaceForMissionEntity(pos, pObj);
 		CWorld::Add(pObj);
 		ScriptParams[0] = CPools::GetObjectPool()->GetIndex(pObj);
 		StoreParameters(&m_nIp, 1);
-		if (m_bIsMissionScript && !isAjif2)
+		(m_bIsMissionScript)
 			CTheScripts::MissionCleanUp.AddEntityToList(ScriptParams[0], CLEANUP_OBJECT);
 		return 0;
 	}
