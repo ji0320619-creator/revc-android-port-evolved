@@ -252,7 +252,7 @@ int8 CRunningScript::ProcessCommands500To599(int32 command)
 								if (ScriptParams[0] < 0) {
 			static wchar msg[128];
 			char tmp[128];
-			sprintf(tmp, "OBJ_NOFF orig:%d mi:%d z:%.1f", ScriptParams[0], mi, pos.z);
+			sprintf(tmp, "OBJ_NOFF orig:%d mi:%d z:%.1f", ScriptParams[0], model, pos.z);
 			AsciiToUnicode(tmp, msg);
 			CHud::SetHelpMessage(msg, true, false);
 		}
