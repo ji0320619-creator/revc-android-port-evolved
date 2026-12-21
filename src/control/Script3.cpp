@@ -1,4 +1,5 @@
 #include "common.h"
+#include "Hud.h"
 
 #include "Script.h"
 #include "ScriptCommands.h"
