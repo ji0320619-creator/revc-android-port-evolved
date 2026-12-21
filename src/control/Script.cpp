@@ -3027,11 +3027,11 @@ int8 CRunningScript::ProcessCommands200To299(int32 command)
 	case COMMAND_LOCATE_CHAR_IN_CAR_CHAR_3D:
 		LocateCharCharCommand(command, &m_nIp);
 		return 0;
-				case COMMAND_CREATE_OBJECT:
+					case COMMAND_CREATE_OBJECT:
 	{
 		CollectParameters(&m_nIp, 4);
 		int mi = ScriptParams[0] >= 0 ? ScriptParams[0] : CTheScripts::UsedObjectArray[-ScriptParams[0]].index;
-				if (mi <= 0 || mi >= MODELINFOSIZE || !CModelInfo::GetModelInfo(mi)) {
+		if (mi <= 0 || mi >= MODELINFOSIZE || !CModelInfo::GetModelInfo(mi)) {
 			mi = 1210;
 		}
 		if (!CStreaming::HasModelLoaded(mi)) {
@@ -3045,12 +3045,8 @@ int8 CRunningScript::ProcessCommands200To299(int32 command)
 				CStreaming::LoadAllRequestedModels(false);
 			}
 		}
-
-
-		}
 		CObject* pObj = new CObject(mi, false);
 		pObj->ObjectCreatedBy = MISSION_OBJECT;
-		
 		CVector pos = *(CVector*)&ScriptParams[1];
 		if (pos.z <= MAP_Z_LOW_LIMIT)
 			pos.z = CWorld::FindGroundZForCoord(pos.x, pos.y);
@@ -3062,12 +3058,11 @@ int8 CRunningScript::ProcessCommands200To299(int32 command)
 		CBaseModelInfo* pModelInfo = CModelInfo::GetModelInfo(mi);
 		if (pModelInfo && pModelInfo->IsBuilding() && ((CSimpleModelInfo*)pModelInfo)->m_isBigBuilding)
 			pObj->SetupBigBuilding();
-		
-			CTheScripts::ClearSpaceForMissionEntity(pos, pObj);
+		CTheScripts::ClearSpaceForMissionEntity(pos, pObj);
 		CWorld::Add(pObj);
 		ScriptParams[0] = CPools::GetObjectPool()->GetIndex(pObj);
 		StoreParameters(&m_nIp, 1);
-		(m_bIsMissionScript)
+		if (m_bIsMissionScript)
 			CTheScripts::MissionCleanUp.AddEntityToList(ScriptParams[0], CLEANUP_OBJECT);
 		return 0;
 	}
