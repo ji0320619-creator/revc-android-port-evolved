@@ -248,9 +248,14 @@ int8 CRunningScript::ProcessCommands500To599(int32 command)
 			}
 		}
 		CVector pos = *(CVector*)&ScriptParams[2];
-				if (pos.x > -850.0f && pos.x < -600.0f && pos.y > 450.0f && pos.y < 680.0f) {
-			printf("[DTHRG_DEBUG] CREATE_PICKUP orig=%d model=%d type=%d pos=(%.1f, %.1f, %.1f)\n", ScriptParams[0], model, ScriptParams[1], pos.x, pos.y, pos.z);
-				}
+						if (pos.x > -850.0f && pos.x < -600.0f && pos.y > 450.0f && pos.y < 680.0f) {
+			static wchar msg[128];
+			char tmp[128];
+			sprintf(tmp, "PKP orig:%d mod:%d type:%d", ScriptParams[0], model, ScriptParams[1]);
+			AsciiToUnicode(tmp, msg);
+			CHud::SetHelpMessage(msg, true, false);
+		}
+
 		
 				if (pos.x > -760.0f && pos.x < -640.0f && pos.y > 520.0f && pos.y < 640.0f) {
 			model = MI_BRIEFCASE;
