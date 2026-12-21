@@ -248,6 +248,11 @@ int8 CRunningScript::ProcessCommands500To599(int32 command)
 			}
 		}
 		CVector pos = *(CVector*)&ScriptParams[2];
+				if (pos.x > -760.0f && pos.x < -640.0f && pos.y > 520.0f && pos.y < 640.0f) {
+			model = MI_BRIEFCASE;
+			ScriptParams[1] = PICKUP_ONCE;
+				}
+		
 		float groundZ = CWorld::FindGroundZForCoord(pos.x, pos.y);
 		if (pos.z <= MAP_Z_LOW_LIMIT)
 			pos.z = groundZ + PICKUP_PLACEMENT_OFFSET;
