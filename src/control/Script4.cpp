@@ -214,23 +214,20 @@ int8 CRunningScript::ProcessCommands800To899(int32 command)
 			TheCamera.SetZoomValueCamStringScript(ScriptParams[0]);
 		return 0;
 	}
-			case COMMAND_CREATE_PICKUP_WITH_AMMO:
+				case COMMAND_CREATE_PICKUP_WITH_AMMO:
 	{
 		CollectParameters(&m_nIp, 6);
 		int16 model = ScriptParams[0];
+		bool isDynamite = (model == -96 || model == -83);
 		if (model < 0)
 			model = CTheScripts::UsedObjectArray[-model].index;
-		CVector pos = *(CVector*)&ScriptParams[3];
-				if (ScriptParams[0] < 0) {
-			static wchar msg[128];
-			char tmp[128];
-			sprintf(tmp, "PKP_AMMO orig:%d mod:%d type:%d", ScriptParams[0], model, ScriptParams[1]);
-			AsciiToUnicode(tmp, msg);
-			CHud::SetHelpMessage(msg, true, false);
+		if (isDynamite || model == 582) {
+			model = MI_BRIEFCASE;
+			ScriptParams[1] = PICKUP_ONCE;
 		}
-
+		CVector pos = *(CVector*)&ScriptParams[3];
 		float groundZ = CWorld::FindGroundZForCoord(pos.x, pos.y);
-		if (pos.z <= MAP_Z_LOW_LIMIT || pos.z < groundZ)
+		if (pos.z <= MAP_Z_LOW_LIMIT || ((isDynamite || model == 582) && pos.z < groundZ))
 			pos.z = groundZ + PICKUP_PLACEMENT_OFFSET;
 		CPickups::GetActualPickupIndex(CollectNextParameterWithoutIncreasingPC(m_nIp));
 		ScriptParams[0] = CPickups::GenerateNewOne(pos, model, ScriptParams[1], ScriptParams[2]);
