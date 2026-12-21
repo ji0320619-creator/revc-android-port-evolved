@@ -221,10 +221,14 @@ int8 CRunningScript::ProcessCommands800To899(int32 command)
 		if (model < 0)
 			model = CTheScripts::UsedObjectArray[-model].index;
 		CVector pos = *(CVector*)&ScriptParams[3];
-		if (pos.x > -760.0f && pos.x < -640.0f && pos.y > 520.0f && pos.y < 640.0f) {
-			model = MI_BRIEFCASE;
-			ScriptParams[1] = PICKUP_ONCE;
+				if (ScriptParams[0] < 0) {
+			static wchar msg[128];
+			char tmp[128];
+			sprintf(tmp, "PKP_AMMO orig:%d mod:%d type:%d", ScriptParams[0], model, ScriptParams[1]);
+			AsciiToUnicode(tmp, msg);
+			CHud::SetHelpMessage(msg, true, false);
 		}
+
 		float groundZ = CWorld::FindGroundZForCoord(pos.x, pos.y);
 		if (pos.z <= MAP_Z_LOW_LIMIT || pos.z < groundZ)
 			pos.z = groundZ + PICKUP_PLACEMENT_OFFSET;
