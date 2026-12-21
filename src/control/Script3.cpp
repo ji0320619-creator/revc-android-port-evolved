@@ -234,40 +234,27 @@ int8 CRunningScript::ProcessCommands500To599(int32 command)
 		return 0;
 	}
 	//case COMMAND_SET_CHAR_OBJ_GOTO_COORD_IN_CAR:
-					case COMMAND_CREATE_PICKUP:
+						case COMMAND_CREATE_PICKUP:
 	{
 		CollectParameters(&m_nIp, 5);
 		int16 model = ScriptParams[0];
-		bool isDynamite = (model == -96);
+		bool isDynamite = (model == -96 || model == -83);
 		if (model < 0)
 			model = CTheScripts::UsedObjectArray[-model].index;
-		if (isDynamite) {
-			model = MI_BOMB;
-			if (!CStreaming::HasModelLoaded(model)) {
-				CStreaming::RequestModel(model, STREAMFLAGS_DEPENDENCY | STREAMFLAGS_SCRIPTOWNED);
-				CStreaming::LoadAllRequestedModels(false);
-			}
+		if (isDynamite || model == 582) {
+			model = MI_BRIEFCASE;
+			ScriptParams[1] = PICKUP_ONCE;
 		}
 		CVector pos = *(CVector*)&ScriptParams[2];
-								if (ScriptParams[0] < 0) {
-			static wchar msg[128];
-			char tmp[128];
-			sprintf(tmp, "OBJ_NOFF orig:%d mi:%d z:%.1f", ScriptParams[0], model, pos.z);
-			AsciiToUnicode(tmp, msg);
-			CHud::SetHelpMessage(msg, true, false);
-		}
-
-		
 		float groundZ = CWorld::FindGroundZForCoord(pos.x, pos.y);
-		if (pos.z <= MAP_Z_LOW_LIMIT)
+		if (pos.z <= MAP_Z_LOW_LIMIT || ((isDynamite || model == 582) && pos.z < groundZ))
 			pos.z = groundZ + PICKUP_PLACEMENT_OFFSET;
-		else if (isDynamite && pos.z < groundZ + 0.5f)
-			pos.z = groundZ + 0.8f;
 		CPickups::GetActualPickupIndex(CollectNextParameterWithoutIncreasingPC(m_nIp));
 		ScriptParams[0] = CPickups::GenerateNewOne(pos, model, ScriptParams[1], 0);
 		StoreParameters(&m_nIp, 1);
 		return 0;
 	}
+
 
 
 
@@ -1301,6 +1288,10 @@ int8 CRunningScript::ProcessCommands600To699(int32 command)
 			else
 				mi = -1;
 		}
+				if (ScriptParams[0] == -83 || mi == 582) {
+			mi = MI_BRIEFCASE;
+				}
+		
 		CBaseModelInfo* pModelInfo = (mi > 0 && mi < MODELINFOSIZE) ? CModelInfo::GetModelInfo(mi) : nil;
 		if (!pModelInfo || pModelInfo->GetModelType() == MITYPE_VEHICLE || pModelInfo->GetModelType() == MITYPE_PED) {
 			mi = MI_BRIEFCASE;
@@ -1327,6 +1318,9 @@ int8 CRunningScript::ProcessCommands600To699(int32 command)
 		CVector pos = *(CVector*)&ScriptParams[1];
 		if (pos.z <= MAP_Z_LOW_LIMIT)
 			pos.z = CWorld::FindGroundZForCoord(pos.x, pos.y);
+				if (ScriptParams[0] == -83 || mi == MI_BRIEFCASE)
+			pos.z += 0.5f;
+		
 		pObj->SetPosition(pos);
 		pObj->SetOrientation(0.0f, 0.0f, 0.0f);
 		pObj->GetMatrix().UpdateRW();
