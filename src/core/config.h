@@ -13,7 +13,7 @@ enum Config {
 	MAX_CDIMAGES = 8, // additional cdimages
 	MAX_CDCHANNELS = 5,
 
-	MODELINFOSIZE = 6500,	// 4900 on PS2
+	MODELINFOSIZE = 10000,	// 4900 on PS2
 	TXDSTORESIZE = 1385,
 	COLSTORESIZE = 31,
 	EXTRADIRSIZE = 256,
@@ -48,16 +48,16 @@ enum Config {
 	// build.gradle) -- the plain vanilla app has no reason to carry the
 	// extra memory these bigger arrays cost just to sit unused.
 #ifdef LONGNIGHT_POOLS
-	NUMBUILDINGS = 8500,
+	NUMBUILDINGS = 9500,
 #else
-	NUMBUILDINGS = 7000,
+	NUMBUILDINGS = 9500,
 #endif
 	NUMTREADABLES = 1,
-	NUMOBJECTS = 460,
+	NUMOBJECTS = 1000,
 #ifdef LONGNIGHT_POOLS
-	NUMDUMMIES = 4500,
+	NUMDUMMIES = 5000,
 #else
-	NUMDUMMIES = 2340,
+	NUMDUMMIES = 5000,
 #endif
 	NUMAUDIOSCRIPTOBJECTS = 192,
 	NUMCOLMODELS = 4400,
@@ -425,8 +425,7 @@ static_assert(false, "SUPPORT_XBOX_SCRIPT and SUPPORT_MOBILE_SCRIPT are mutually
 #define USE_MISSION_REPLAY_OVERRIDE_FOR_NON_MOBILE_SCRIPT
 #endif
 #define USE_ADVANCED_SCRIPT_DEBUG_OUTPUT
-#define SCRIPT_LOG_FILE_LEVEL 0 // 0 == no log, 1 == overwrite every frame, 2 == full log
-
+define SCRIPT_LOG_FILE_LEVEL 0 → #define SCRIPT_LOG_FILE_LEVEL
 #if SCRIPT_LOG_FILE_LEVEL == 0
 #undef USE_ADVANCED_SCRIPT_DEBUG_OUTPUT
 #endif
