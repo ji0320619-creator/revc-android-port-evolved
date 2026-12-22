@@ -425,8 +425,8 @@ static_assert(false, "SUPPORT_XBOX_SCRIPT and SUPPORT_MOBILE_SCRIPT are mutually
 #define USE_MISSION_REPLAY_OVERRIDE_FOR_NON_MOBILE_SCRIPT
 #endif
 #define USE_ADVANCED_SCRIPT_DEBUG_OUTPUT
-define SCRIPT_LOG_FILE_LEVEL 0 → #define SCRIPT_LOG_FILE_LEVEL
-#if SCRIPT_LOG_FILE_LEVEL == 0
+#define SCRIPT_LOG_FILE_LEVEL 2
+
 #undef USE_ADVANCED_SCRIPT_DEBUG_OUTPUT
 #endif
 
@@ -516,7 +516,7 @@ define SCRIPT_LOG_FILE_LEVEL 0 → #define SCRIPT_LOG_FILE_LEVEL
 
 #ifdef __SWITCH__
 	#define USE_UNNAMED_SEM // named semaphores are unsupported on the switch
-#endif
+#endifd
 
 #endif // VANILLA_DEFINES
 
